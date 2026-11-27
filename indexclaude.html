@@ -1,0 +1,2633 @@
+<!doctype html>
+<html lang="id" data-brand="custom" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dinas Komunikasi, Informatika, Statistik dan Persandian - Portal Resmi Perangkat Daerah</title>
+  <meta name="description"
+    content="Portal Resmi Dinas Komunikasi, Informatika, Statistik dan Persandian Pemerintah Daerah. Transformasi Digital dan Keterbukaan Informasi Publik SPBE." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- IDDS Styles (Indonesian Digital Design System) -->
+  <link rel="stylesheet" href="https://unpkg.com/@idds/styles@latest/dist/index.min.css" />
+
+  <!-- Tailwind CSS (CDN v4) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Tabler Icons (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       Satu warna aksen (teal), skala abu-abu netral, dan
+       token permukaan agar mode kontras/gelap konsisten.
+       ========================================================= */
+    :root {
+      --brand: #0b4e43;
+      --brand-hover: #073830;
+      --brand-ink: #0b4e43;
+      --brand-50: #eef6f4;
+      --brand-100: #d6ebe6;
+
+      --bg: #f6f7f8;
+      --surface: #ffffff;
+      --surface-2: #f2f4f5;
+      --border: #e3e6ea;
+      --border-strong: #cfd4da;
+
+      --text: #101828;
+      --text-2: #475467;
+      --text-3: #667085;
+
+      --amber-ink: #a15c07;
+      --amber-50: #fdf6e9;
+      --blue-ink: #1849a9;
+      --blue-50: #eef4ff;
+
+      /* Warna khusus SP4N-LAPOR! (merah) */
+      --lapor: #c8102e;
+      --lapor-hover: #a30d25;
+      --lapor-ink: #b3122b;
+      --lapor-50: #fdecee;
+
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+      --shadow-md: 0 12px 32px -12px rgba(16, 24, 40, .18);
+      --radius: 14px;
+    }
+
+    html.dark-mode {
+      --brand-ink: #5ec4ad;
+      --brand-50: #10302a;
+      --brand-100: #174238;
+
+      --bg: #0b1211;
+      --surface: #111a19;
+      --surface-2: #172220;
+      --border: #22302d;
+      --border-strong: #2f403c;
+
+      --text: #ecf1f0;
+      --text-2: #a7b4b1;
+      --text-3: #7f8e8a;
+
+      --amber-ink: #f0b44c;
+      --amber-50: #2a2112;
+      --blue-ink: #8db4ff;
+      --blue-50: #141f33;
+
+      --lapor-ink: #ff8a98;
+      --lapor-50: #2e1216;
+
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, .6);
+      color-scheme: dark;
+    }
+
+    html.font-size-sm { font-size: 14px; }
+    html.font-size-md { font-size: 16px; }
+    html.font-size-lg { font-size: 18px; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--brand-100); }
+
+    /* Offset agar anchor tidak tertutup header sticky */
+    section[id] { scroll-margin-top: 7.5rem; }
+    @media (max-width: 1023px) { section[id] { scroll-margin-top: 4.5rem; } }
+
+    :focus-visible {
+      outline: 2px solid var(--brand-ink);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* ---------- Teks ---------- */
+    .t-strong { color: var(--text); }
+    .t-muted { color: var(--text-2); }
+    .t-subtle { color: var(--text-3); }
+    .t-brand { color: var(--brand-ink); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--brand-ink);
+    }
+
+    .h-section {
+      font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: .9375rem;
+      line-height: 1.7;
+      color: var(--text-2);
+    }
+
+    /* ---------- Permukaan ---------- */
+    .surface { background: var(--surface); }
+    .surface-2 { background: var(--surface-2); }
+    .bg-page { background: var(--bg); }
+    .bd { border-color: var(--border); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .card-hover {
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .card-hover:hover {
+      border-color: var(--brand-100);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .icon-box {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: var(--brand-50);
+      color: var(--brand-ink);
+      flex-shrink: 0;
+    }
+
+    .icon-box-lg {
+      width: 3rem;
+      height: 3rem;
+      font-size: 1.5rem;
+      border-radius: 12px;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      height: 2.5rem;
+      padding: 0 1rem;
+      border-radius: 10px;
+      font-size: .875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+      cursor: pointer;
+    }
+
+    .btn-sm { height: 2.125rem; padding: 0 .75rem; font-size: .8125rem; border-radius: 8px; }
+    .btn-lg { height: 2.875rem; padding: 0 1.25rem; font-size: .9375rem; }
+
+    .btn-primary { background: var(--brand); color: #fff; border: 1px solid var(--brand); }
+    .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--brand-ink); color: var(--brand-ink); }
+
+    .btn-glass { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .3); }
+    .btn-glass:hover { background: rgba(255, 255, 255, .2); }
+
+    .btn-white { background: #fff; color: #0b4e43; border: 1px solid #fff; }
+    .btn-white:hover { background: #eef6f4; }
+
+    .btn-lapor { background: var(--lapor); color: #fff; border: 1px solid var(--lapor); }
+    .btn-lapor:hover { background: var(--lapor-hover); border-color: var(--lapor-hover); }
+    .btn-white-lapor { background: #fff; color: var(--lapor); border: 1px solid #fff; }
+    .btn-white-lapor:hover { background: #fdecee; }
+    .icon-box-lapor { background: var(--lapor-50); color: var(--lapor-ink); }
+
+    /* Judul situs: selalu satu baris, ukuran font dikecilkan otomatis oleh JS (fitSiteTitle) */
+    .site-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .8125rem;
+      font-weight: 700;
+      color: var(--brand-ink);
+    }
+
+    .link i { transition: transform .2s ease; }
+    .link:hover i, .group:hover .link i { transform: translateX(3px); }
+
+    .icon-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background-color .15s ease;
+    }
+
+    /* ---------- Chip / label ---------- */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .375rem;
+      padding: .1875rem .625rem;
+      border-radius: 999px;
+      font-size: .6875rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      background: var(--brand-50);
+      color: var(--brand-ink);
+    }
+
+    .chip-amber { background: var(--amber-50); color: var(--amber-ink); }
+    .chip-blue { background: var(--blue-50); color: var(--blue-ink); }
+    .chip-neutral { background: var(--surface-2); color: var(--text-2); }
+    .chip-solid { background: rgba(255, 255, 255, .14); color: #fff; border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(6px); }
+
+    .cat { font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .cat-berita { color: var(--brand-ink); }
+    .cat-siaran { color: var(--blue-ink); }
+    .cat-pengumuman { color: var(--amber-ink); }
+
+    /* ---------- Form ---------- */
+    .label {
+      display: block;
+      margin-bottom: .375rem;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .input {
+      width: 100%;
+      height: 2.5rem;
+      padding: 0 .75rem;
+      font-size: .875rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    textarea.input { height: auto; padding: .625rem .75rem; resize: vertical; }
+    .input::placeholder { color: var(--text-3); }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--brand-ink);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-ink) 18%, transparent);
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      height: 2.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .radio-card:has(input:checked) {
+      border-color: var(--brand-ink);
+      background: var(--brand-50);
+      color: var(--brand-ink);
+    }
+
+    .radio-card input { accent-color: var(--brand); }
+
+    /* ---------- Navigasi ---------- */
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: .375rem;
+      padding: .875rem .75rem;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: color .15s ease;
+    }
+
+    .nav-link:hover { color: var(--text); }
+    .nav-link.is-active { color: var(--brand-ink); }
+
+    .nav-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: .75rem;
+      right: .75rem;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand-ink);
+    }
+
+    .nav-link .ti-chevron-down { font-size: .875rem; color: var(--text-3); transition: transform .2s ease; }
+    .nav-item:hover .nav-link .ti-chevron-down,
+    .nav-item:focus-within .nav-link .ti-chevron-down { transform: rotate(180deg); }
+
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all .18s cubic-bezier(.16, 1, .3, 1);
+      pointer-events: none;
+    }
+
+    .nav-item:hover>.nav-dropdown,
+    .nav-item:focus-within>.nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .dropdown-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: .375rem;
+    }
+
+    .dropdown-link {
+      display: block;
+      padding: .5rem .75rem;
+      border-radius: 8px;
+      font-size: .875rem;
+      color: var(--text-2);
+      transition: background-color .12s ease, color .12s ease;
+    }
+
+    .dropdown-link:hover { background: var(--brand-50); color: var(--brand-ink); }
+
+    .m-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: .75rem .25rem;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .m-sub a {
+      display: block;
+      padding: .5rem .75rem;
+      font-size: .875rem;
+      color: var(--text-2);
+      border-left: 2px solid var(--border);
+    }
+
+    .m-sub a:hover { color: var(--brand-ink); border-color: var(--brand-ink); }
+
+    /* ---------- Tabs ---------- */
+    .seg {
+      display: inline-flex;
+      padding: 4px;
+      gap: 2px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .seg button {
+      padding: .375rem .875rem;
+      border-radius: 7px;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--text-3);
+      transition: all .15s ease;
+    }
+
+    .seg button:hover { color: var(--text); }
+
+    .seg button[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utabs {
+      display: flex;
+      gap: .25rem;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .utabs::-webkit-scrollbar { display: none; }
+
+    .utabs button {
+      padding: .875rem 1rem;
+      margin-bottom: -1px;
+      font-size: .875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-3);
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+
+    .utabs button:hover { color: var(--text); }
+    .utabs button[aria-selected="true"] { color: var(--brand-ink); border-color: var(--brand-ink); }
+
+    /* ---------- Carousel ---------- */
+    .carousel-item {
+      transition: opacity .8s ease, transform 6s ease;
+    }
+
+    .carousel-item.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    .carousel-item.active img { transform: scale(1.04); }
+    .carousel-item img { transition: transform 6s ease; }
+
+    .carousel-item:not(.active) {
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .45);
+      transition: width .3s ease, background-color .3s ease;
+    }
+
+    .dot:hover { background: rgba(255, 255, 255, .8); }
+    .dot[aria-current="true"] { width: 28px; background: #fff; }
+
+
+    /* ---------- Tabel ---------- */
+    .table th {
+      padding: .75rem 1.25rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .table tbody tr:last-child td { border-bottom: 0; }
+    .table tbody tr { transition: background-color .12s ease; }
+    .table tbody tr:hover { background: var(--surface-2); }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop {
+      background: rgba(10, 18, 17, .55);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, .35);
+      animation: modalIn .2s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Lain-lain ---------- */
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .img-zoom { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+    .group:hover .img-zoom { transform: scale(1.05); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary btn-sm">Lewati ke
+    konten utama</a>
+
+  <!-- =========================================================
+       2. HEADER & NAVIGASI UTAMA
+       ========================================================= -->
+  <header class="surface border-b bd sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4 py-3 lg:py-4">
+
+        <!-- Logo & Identitas -->
+        <a href="indexclaude.html" class="flex items-center gap-3 min-w-0 flex-1 max-w-3xl">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0b4e43] text-white grid place-items-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l7 4v6c0 5.25 -3.5 9.74 -7 10c-3.5 -0.26 -7 -4.75 -7 -10v-6l7 -4z" />
+              <path d="M12 8v5" />
+              <path d="M12 16h.01" />
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] sm:text-[11px] font-bold tracking-[.08em] uppercase t-brand truncate">
+              Pemerintah Provinsi / Kabupaten
+            </div>
+            <h1 id="site-title" class="site-title font-extrabold t-strong">
+              Dinas Pengendalian Penduduk, Keluarga Berencana, Pemberdayaan Perempuan dan Perlindungan Anak
+            </h1>
+          </div>
+        </a>
+
+        <!-- Aksi -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openSearchModal()"
+            class="flex items-center gap-2 h-10 px-3 rounded-[10px] border bd surface-2 t-subtle hover:border-[var(--border-strong)] transition"
+            title="Cari di portal (Ctrl+K)" aria-label="Cari di portal">
+            <i class="ti ti-search text-lg"></i>
+            <span class="hidden xl:inline text-sm pr-6">Cari layanan atau dokumen…</span>
+            <kbd
+              class="hidden xl:inline text-[10px] font-semibold px-1.5 py-0.5 rounded border bd surface t-subtle">Ctrl
+              K</kbd>
+          </button>
+
+          <a href="#lapor" onclick="openLaporModal(); return false;" class="hidden sm:inline-flex btn btn-lapor">
+            <i class="ti ti-message-report text-base"></i>
+            <span>Pengaduan</span>
+          </a>
+
+          <button type="button" onclick="toggleMobileMenu()"
+            class="lg:hidden w-10 h-10 grid place-items-center rounded-[10px] border bd t-muted"
+            aria-label="Buka menu" aria-controls="mobile-menu" aria-expanded="false" id="btn-mobile-menu">
+            <i class="ti ti-menu-2 text-xl" id="menu-icon-hamburger"></i>
+            <i class="ti ti-x text-xl hidden" id="menu-icon-close"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Desktop -->
+    <nav class="hidden lg:block border-t bd" aria-label="Navigasi utama">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ul class="flex items-center -mx-3">
+
+          <li class="nav-item relative">
+            <a href="#" class="nav-link is-active">Beranda</a>
+          </li>
+
+          <li class="nav-item relative">
+            <button class="nav-link">Profil OPD <i class="ti ti-chevron-down"></i></button>
+            <div class="nav-dropdown absolute left-0 top-full pt-1 w-60 z-50">
+              <div class="dropdown-panel">
+                <a href="#profil" onclick="switchProfilTab('visi-misi'); scrollToSection('profil')"
+                  class="dropdown-link">Visi &amp; Misi</a>
+                <a href="#profil" onclick="switchProfilTab('tupoksi'); scrollToSection('profil')"
+                  class="dropdown-link">Tugas Pokok &amp; Fungsi</a>
+                <a href="#sambutan" onclick="scrollToSection('sambutan')" class="dropdown-link">Profil Kepala Dinas</a>
+                <a href="#profil" onclick="switchProfilTab('struktur'); scrollToSection('profil')"
+                  class="dropdown-link">Struktur Organisasi</a>
+                <a href="#profil" onclick="switchProfilTab('sejarah'); scrollToSection('profil')"
+                  class="dropdown-link">Dasar Hukum &amp; Sejarah</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item relative">
+            <button class="nav-link">Layanan Publik <i class="ti ti-chevron-down"></i></button>
+            <div class="nav-dropdown absolute left-0 top-full pt-1 w-64 z-50">
+              <div class="dropdown-panel">
+                <a href="#lapor" onclick="openLaporModal()" class="dropdown-link">SP4N-LAPOR!</a>
+                <a href="#ppid" onclick="openInfoModal('PPID')" class="dropdown-link">PPID Mandiri</a>
+                <a href="#satudata" onclick="openInfoModal('Satu Data')" class="dropdown-link">Portal Satu Data
+                  Daerah</a>
+                <a href="#tte" onclick="openInfoModal('TTE')" class="dropdown-link">Sertifikasi Elektronik (TTE)</a>
+                <a href="#hosting" onclick="openInfoModal('Domain & Hosting')" class="dropdown-link">Subdomain &amp;
+                  Hosting OPD</a>
+                <a href="#csirt" onclick="openInfoModal('CSIRT')" class="dropdown-link">Tanggap Insiden Siber
+                  (CSIRT)</a>
+                <a href="#dokumen" onclick="scrollToSection('dokumen')" class="dropdown-link">Standar Pelayanan
+                  (SOP)</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item relative">
+            <button class="nav-link">Informasi &amp; Publikasi <i class="ti ti-chevron-down"></i></button>
+            <div class="nav-dropdown absolute left-0 top-full pt-1 w-60 z-50">
+              <div class="dropdown-panel">
+                <a href="#berita" onclick="scrollToSection('berita')" class="dropdown-link">Berita Daerah</a>
+                <a href="#pengumuman" onclick="scrollToSection('berita')" class="dropdown-link">Pengumuman Resmi</a>
+                <a href="#agenda" onclick="scrollToSection('agenda')" class="dropdown-link">Agenda Pimpinan &amp;
+                  OPD</a>
+                <a href="#galeri" onclick="scrollToSection('galeri')" class="dropdown-link">Galeri Foto &amp;
+                  Video</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item relative">
+            <button class="nav-link">Akuntabilitas <i class="ti ti-chevron-down"></i></button>
+            <div class="nav-dropdown absolute left-0 top-full pt-1 w-64 z-50">
+              <div class="dropdown-panel">
+                <a href="#renstra" onclick="scrollToSection('dokumen')" class="dropdown-link">Rencana Strategis
+                  (Renstra)</a>
+                <a href="#renja" onclick="scrollToSection('dokumen')" class="dropdown-link">Rencana Kerja (Renja)</a>
+                <a href="#sakip" onclick="scrollToSection('dokumen')" class="dropdown-link">Laporan Kinerja (LKjIP /
+                  SAKIP)</a>
+                <a href="#anggaran" onclick="scrollToSection('dokumen')" class="dropdown-link">DPA &amp; Transparansi
+                  Anggaran</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item relative">
+            <button class="nav-link">Regulasi <i class="ti ti-chevron-down"></i></button>
+            <div class="nav-dropdown absolute left-0 top-full pt-1 w-60 z-50">
+              <div class="dropdown-panel">
+                <a href="#perda" onclick="scrollToSection('dokumen')" class="dropdown-link">Peraturan Daerah
+                  (Perda)</a>
+                <a href="#perbup" onclick="scrollToSection('dokumen')" class="dropdown-link">Peraturan Kepala
+                  Daerah</a>
+                <a href="#sk" onclick="scrollToSection('dokumen')" class="dropdown-link">Surat Keputusan (SK)</a>
+                <a href="#edaran" onclick="scrollToSection('dokumen')" class="dropdown-link">Surat Edaran Resmi</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item relative">
+            <a href="#kontak" onclick="scrollToSection('kontak')" class="nav-link">Kontak Kami</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t bd surface max-h-[80vh] overflow-y-auto">
+      <div class="px-4 sm:px-6 py-3">
+
+        <a href="#" class="m-link t-brand">Beranda</a>
+
+        <div class="border-t bd">
+          <button onclick="toggleMobileAccordion('acc-profil')" class="m-link">
+            <span>Profil OPD</span>
+            <i class="ti ti-chevron-down t-subtle transition-transform" id="icon-acc-profil"></i>
+          </button>
+          <div id="acc-profil" class="m-sub hidden pb-3 pl-1">
+            <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('visi-misi'); scrollToSection('profil')">Visi
+              &amp; Misi</a>
+            <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('tupoksi'); scrollToSection('profil')">Tugas
+              Pokok &amp; Fungsi</a>
+            <a href="#sambutan" onclick="toggleMobileMenu(); scrollToSection('sambutan')">Profil Kepala Dinas</a>
+            <a href="#profil"
+              onclick="toggleMobileMenu(); switchProfilTab('struktur'); scrollToSection('profil')">Struktur
+              Organisasi</a>
+            <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('sejarah'); scrollToSection('profil')">Dasar
+              Hukum &amp; Sejarah</a>
+          </div>
+        </div>
+
+        <div class="border-t bd">
+          <button onclick="toggleMobileAccordion('acc-layanan')" class="m-link">
+            <span>Layanan Publik</span>
+            <i class="ti ti-chevron-down t-subtle transition-transform" id="icon-acc-layanan"></i>
+          </button>
+          <div id="acc-layanan" class="m-sub hidden pb-3 pl-1">
+            <a href="#lapor" onclick="toggleMobileMenu(); openLaporModal()">SP4N-LAPOR!</a>
+            <a href="#ppid" onclick="toggleMobileMenu(); openInfoModal('PPID')">PPID Mandiri</a>
+            <a href="#satudata" onclick="toggleMobileMenu(); openInfoModal('Satu Data')">Portal Satu Data Daerah</a>
+            <a href="#tte" onclick="toggleMobileMenu(); openInfoModal('TTE')">Sertifikasi Elektronik (TTE)</a>
+            <a href="#hosting" onclick="toggleMobileMenu(); openInfoModal('Domain & Hosting')">Subdomain &amp; Hosting
+              OPD</a>
+            <a href="#csirt" onclick="toggleMobileMenu(); openInfoModal('CSIRT')">Tanggap Insiden Siber (CSIRT)</a>
+            <a href="#dokumen" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Standar Pelayanan (SOP)</a>
+          </div>
+        </div>
+
+        <div class="border-t bd">
+          <button onclick="toggleMobileAccordion('acc-info')" class="m-link">
+            <span>Informasi &amp; Publikasi</span>
+            <i class="ti ti-chevron-down t-subtle transition-transform" id="icon-acc-info"></i>
+          </button>
+          <div id="acc-info" class="m-sub hidden pb-3 pl-1">
+            <a href="#berita" onclick="toggleMobileMenu(); scrollToSection('berita')">Berita Daerah</a>
+            <a href="#pengumuman" onclick="toggleMobileMenu(); scrollToSection('berita')">Pengumuman Resmi</a>
+            <a href="#agenda" onclick="toggleMobileMenu(); scrollToSection('agenda')">Agenda Pimpinan &amp; OPD</a>
+            <a href="#galeri" onclick="toggleMobileMenu(); scrollToSection('galeri')">Galeri Foto &amp; Video</a>
+          </div>
+        </div>
+
+        <div class="border-t bd">
+          <button onclick="toggleMobileAccordion('acc-akuntabilitas')" class="m-link">
+            <span>Akuntabilitas</span>
+            <i class="ti ti-chevron-down t-subtle transition-transform" id="icon-acc-akuntabilitas"></i>
+          </button>
+          <div id="acc-akuntabilitas" class="m-sub hidden pb-3 pl-1">
+            <a href="#renstra" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Rencana Strategis (Renstra)</a>
+            <a href="#renja" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Rencana Kerja (Renja)</a>
+            <a href="#sakip" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Laporan Kinerja (LKjIP /
+              SAKIP)</a>
+            <a href="#anggaran" onclick="toggleMobileMenu(); scrollToSection('dokumen')">DPA &amp; Transparansi
+              Anggaran</a>
+          </div>
+        </div>
+
+        <div class="border-t bd">
+          <button onclick="toggleMobileAccordion('acc-regulasi')" class="m-link">
+            <span>Regulasi</span>
+            <i class="ti ti-chevron-down t-subtle transition-transform" id="icon-acc-regulasi"></i>
+          </button>
+          <div id="acc-regulasi" class="m-sub hidden pb-3 pl-1">
+            <a href="#perda" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Peraturan Daerah (Perda)</a>
+            <a href="#perbup" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Peraturan Kepala Daerah</a>
+            <a href="#sk" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Surat Keputusan (SK)</a>
+            <a href="#edaran" onclick="toggleMobileMenu(); scrollToSection('dokumen')">Surat Edaran Resmi</a>
+          </div>
+        </div>
+
+        <a href="#kontak" onclick="toggleMobileMenu(); scrollToSection('kontak')" class="m-link border-t bd">Kontak
+          &amp; Lokasi Kantor</a>
+
+        <div class="grid grid-cols-2 gap-2 pt-4 pb-2 border-t bd">
+          <a href="#lapor" onclick="toggleMobileMenu(); openLaporModal(); return false;" class="btn btn-lapor">
+            <i class="ti ti-message-report"></i> Pengaduan
+          </a>
+          <a href="dashboard-sample.html" class="btn btn-outline">
+            <i class="ti ti-layout-dashboard"></i> Area Admin
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main" class="flex-1">
+
+    <!-- =========================================================
+         4. HERO CAROUSEL
+         ========================================================= -->
+    <section class="relative bg-[#0a1412] overflow-hidden" id="hero-slider" aria-roledescription="carousel"
+      aria-label="Informasi utama">
+      <div class="relative w-full h-[480px] sm:h-[520px] lg:h-[560px]">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active absolute inset-0" data-slide="0" aria-roledescription="slide"
+          aria-label="1 dari 4">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80"
+            alt="Pusat komando dan transformasi digital" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a1412]/95 via-[#0a1412]/75 to-[#0a1412]/20"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl text-white pb-16">
+              <span class="chip chip-solid mb-5">Transformasi Digital</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] mb-5">
+                Akselerasi Transformasi Digital &amp; Keterpaduan Layanan SPBE
+              </h2>
+              <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8">
+                Mewujudkan tata kelola pemerintahan yang bersih, efektif, transparan, dan akuntabel melalui penguatan
+                infrastruktur digital dan integrasi satu data daerah.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="scrollToSection('program')" class="btn btn-lg btn-white">Program Unggulan</button>
+                <button onclick="openInfoModal('SPBE')" class="btn btn-lg btn-glass">Tentang SPBE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item absolute inset-0" data-slide="1" aria-roledescription="slide" aria-label="2 dari 4">
+          <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1920&q=80"
+            alt="Transparansi dan keterbukaan informasi publik" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a1412]/95 via-[#0a1412]/75 to-[#0a1412]/20"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl text-white pb-16">
+              <span class="chip chip-solid mb-5">Keterbukaan Informasi</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] mb-5">
+                PPID Utama: Hak Anda Mengetahui Informasi Publik
+              </h2>
+              <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8">
+                Akses dokumen perencanaan, anggaran daerah, dan kebijakan perangkat daerah secara cepat, transparan,
+                dan sesuai UU Keterbukaan Informasi Publik No. 14 Tahun 2008.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openInfoModal('PPID')" class="btn btn-lg btn-white">Ajukan Permohonan</button>
+                <button onclick="scrollToSection('dokumen')" class="btn btn-lg btn-glass">Lihat Dokumen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item absolute inset-0" data-slide="2" aria-roledescription="slide" aria-label="3 dari 4">
+          <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1920&q=80"
+            alt="Masyarakat menyampaikan aspirasi" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a1412]/95 via-[#0a1412]/75 to-[#0a1412]/20"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl text-white pb-16">
+              <span class="chip chip-solid mb-5">SP4N-LAPOR!</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] mb-5">
+                Berani Lapor! Untuk Pelayanan Daerah yang Lebih Baik
+              </h2>
+              <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8">
+                Sampaikan laporan pengaduan, kritik konstruktif, serta aspirasi Anda melalui kanal SP4N-LAPOR!. Setiap
+                aduan ditindaklanjuti secara resmi dan transparan.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openLaporModal()" class="btn btn-lg btn-white">Buat Laporan</button>
+                <button onclick="openCekStatusModal()" class="btn btn-lg btn-glass">Cek Status Tiket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item absolute inset-0" data-slide="3" aria-roledescription="slide" aria-label="4 dari 4">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1920&q=80"
+            alt="Keamanan siber dan sertifikasi elektronik" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a1412]/95 via-[#0a1412]/75 to-[#0a1412]/20"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl text-white pb-16">
+              <span class="chip chip-solid mb-5">Persandian &amp; Keamanan Siber</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] mb-5">
+                Tanda Tangan Elektronik &amp; Kesiapsiagaan Insiden Siber
+              </h2>
+              <p class="text-base sm:text-lg text-white/80 leading-relaxed mb-8">
+                Menjamin keaslian dokumen kedinasan melalui TTE tersertifikasi BSrE BSSN serta perlindungan aset
+                informasi daerah oleh Tim CSIRT Pemerintah Daerah.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openInfoModal('TTE')" class="btn btn-lg btn-white">Layanan TTE</button>
+                <button onclick="openInfoModal('CSIRT')" class="btn btn-lg btn-glass">Tentang CSIRT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Carousel -->
+      <div class="absolute inset-x-0 bottom-20 sm:bottom-24 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <button onclick="goToSlide(0)" class="carousel-dot dot" aria-current="true"
+              aria-label="Slide 1"></button>
+            <button onclick="goToSlide(1)" class="carousel-dot dot" aria-label="Slide 2"></button>
+            <button onclick="goToSlide(2)" class="carousel-dot dot" aria-label="Slide 3"></button>
+            <button onclick="goToSlide(3)" class="carousel-dot dot" aria-label="Slide 4"></button>
+          </div>
+          <span class="text-xs font-semibold text-white/60 tabular-nums" id="hero-counter">01 / 04</span>
+          <div class="flex items-center gap-1 ml-auto">
+            <button onclick="toggleCarouselPlay()" id="btn-carousel-play"
+              class="icon-btn text-white/80 hover:text-white hover:bg-white/10" title="Jeda / putar slide"
+              aria-label="Jeda slide">
+              <i class="ti ti-player-pause" id="icon-carousel-play"></i>
+            </button>
+            <button onclick="prevSlide(); resetSlideTimer()"
+              class="icon-btn text-white border border-white/25 hover:bg-white/10" aria-label="Slide sebelumnya">
+              <i class="ti ti-chevron-left text-lg"></i>
+            </button>
+            <button onclick="nextSlide(); resetSlideTimer()"
+              class="icon-btn text-white border border-white/25 hover:bg-white/10" aria-label="Slide selanjutnya">
+              <i class="ti ti-chevron-right text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         5. LAYANAN UNGGULAN (AKSES CEPAT)
+         ========================================================= -->
+    <section class="relative z-30 -mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="layanan-unggulan"
+      aria-label="Akses cepat layanan">
+      <div class="card overflow-hidden" style="box-shadow: var(--shadow-md);">
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 [&>*]:border-[var(--border)]">
+
+          <a href="#lapor" onclick="openLaporModal(); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box icon-box-lapor"><i class="ti ti-message-report"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">SP4N-LAPOR!</div>
+              <div class="text-xs t-subtle mt-0.5">Aspirasi &amp; pengaduan</div>
+            </div>
+          </a>
+
+          <a href="#ppid" onclick="openInfoModal('PPID'); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box"><i class="ti ti-file-search"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">PPID Utama</div>
+              <div class="text-xs t-subtle mt-0.5">Informasi publik</div>
+            </div>
+          </a>
+
+          <a href="#satudata" onclick="openInfoModal('Satu Data'); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box"><i class="ti ti-chart-dots-2"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">Satu Data Daerah</div>
+              <div class="text-xs t-subtle mt-0.5">Statistik sektoral</div>
+            </div>
+          </a>
+
+          <a href="#tte" onclick="openInfoModal('TTE'); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box"><i class="ti ti-signature"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">Layanan TTE</div>
+              <div class="text-xs t-subtle mt-0.5">Sertifikat BSrE</div>
+            </div>
+          </a>
+
+          <a href="#csirt" onclick="openInfoModal('CSIRT'); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box"><i class="ti ti-shield-half-filled"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">CSIRT Daerah</div>
+              <div class="text-xs t-subtle mt-0.5">Keamanan informasi</div>
+            </div>
+          </a>
+
+          <a href="#cek-status" onclick="openCekStatusModal(); return false;"
+            class="group flex flex-col gap-3 p-5 hover:bg-[var(--surface-2)] transition">
+            <div class="icon-box"><i class="ti ti-clock-search"></i></div>
+            <div>
+              <div class="text-sm font-bold t-strong">Cek Status Tiket</div>
+              <div class="text-xs t-subtle mt-0.5">Lacak pengajuan</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         6. BERITA, PENGUMUMAN & AGENDA
+         ========================================================= -->
+    <section class="py-16 sm:py-20" id="berita">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div class="max-w-2xl">
+            <span class="eyebrow">Pusat Informasi</span>
+            <h2 class="h-section mt-2">Kabar Perangkat Daerah &amp; Agenda Resmi</h2>
+            <p class="lead mt-2">Siaran pers, pengumuman kedinasan, serta jadwal agenda pimpinan daerah.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Kolom utama -->
+          <div class="lg:col-span-8 flex flex-col gap-8">
+
+            <!-- Slider berita utama -->
+            <div class="relative rounded-[var(--radius)] overflow-hidden bg-[#0a1412] group" id="featured-news-slider">
+              <div class="relative w-full aspect-[16/10] sm:aspect-[16/9]">
+
+                <article class="featured-slide active absolute inset-0 transition-opacity duration-700">
+                  <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80"
+                    alt="Rapat evaluasi SPBE" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                  <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 text-white">
+                    <div class="flex items-center gap-3 text-xs text-white/70 mb-3">
+                      <span class="chip chip-solid">Berita Utama</span>
+                      <span>10 Nov 2026</span>
+                      <span class="hidden sm:inline">· Bidang Aptika</span>
+                    </div>
+                    <h3
+                      class="text-lg sm:text-2xl font-extrabold leading-snug mb-2 max-w-2xl cursor-pointer hover:underline decoration-2 underline-offset-4"
+                      onclick="readArticle('Evaluasi SPBE')">
+                      Dinas Gelar Rapat Koordinasi Akselerasi Kematangan SPBE Bersama Seluruh OPD Se-Provinsi
+                    </h3>
+                    <p class="hidden sm:block text-sm text-white/75 line-clamp-2 max-w-2xl">
+                      Pertemuan strategis ini membedah indikator pemenuhan arsitektur SPBE daerah, interoperabilitas
+                      satu data, serta mitigasi penanggulangan kerentanan siber.
+                    </p>
+                  </div>
+                </article>
+
+                <article
+                  class="featured-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                  <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80"
+                    alt="Literasi digital desa" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                  <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 text-white">
+                    <div class="flex items-center gap-3 text-xs text-white/70 mb-3">
+                      <span class="chip chip-solid">Siaran Pers</span>
+                      <span>08 Nov 2026</span>
+                      <span class="hidden sm:inline">· Bidang Persandian</span>
+                    </div>
+                    <h3
+                      class="text-lg sm:text-2xl font-extrabold leading-snug mb-2 max-w-2xl cursor-pointer hover:underline decoration-2 underline-offset-4"
+                      onclick="readArticle('Literasi Digital')">
+                      Perkuat Ketahanan Siber, Diskominfosandi Latih Ratusan Pengelola Website Desa
+                    </h3>
+                    <p class="hidden sm:block text-sm text-white/75 line-clamp-2 max-w-2xl">
+                      Pelatihan intensif penanganan kerentanan sistem web (web defacement) dan manajemen konten
+                      informasi publik bagi aparatur desa di seluruh wilayah.
+                    </p>
+                  </div>
+                </article>
+
+                <article
+                  class="featured-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                  <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+                    alt="Daftar informasi publik" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                  <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 text-white">
+                    <div class="flex items-center gap-3 text-xs text-white/70 mb-3">
+                      <span class="chip chip-solid">Pengumuman Resmi</span>
+                      <span>06 Nov 2026</span>
+                      <span class="hidden sm:inline">· PPID Utama</span>
+                    </div>
+                    <h3
+                      class="text-lg sm:text-2xl font-extrabold leading-snug mb-2 max-w-2xl cursor-pointer hover:underline decoration-2 underline-offset-4"
+                      onclick="readArticle('Daftar Informasi Publik')">
+                      Penetapan Daftar Informasi Publik (DIP) Serta Uji Konsekuensi KIP 2026
+                    </h3>
+                    <p class="hidden sm:block text-sm text-white/75 line-clamp-2 max-w-2xl">
+                      PPID Utama merilis secara resmi rekapitulasi dokumen informasi berkala, serta-merta, dan setiap
+                      saat yang dapat diakses masyarakat luas.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+                <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-black/40 backdrop-blur-sm">
+                  <button onclick="goToFeaturedSlide(0)" class="featured-dot dot" aria-current="true"
+                    aria-label="Berita 1"></button>
+                  <button onclick="goToFeaturedSlide(1)" class="featured-dot dot" aria-label="Berita 2"></button>
+                  <button onclick="goToFeaturedSlide(2)" class="featured-dot dot" aria-label="Berita 3"></button>
+                </div>
+                <button onclick="prevFeaturedSlide()"
+                  class="icon-btn bg-black/40 backdrop-blur-sm text-white hover:bg-black/60"
+                  aria-label="Berita sebelumnya"><i class="ti ti-chevron-left"></i></button>
+                <button onclick="nextFeaturedSlide()"
+                  class="icon-btn bg-black/40 backdrop-blur-sm text-white hover:bg-black/60"
+                  aria-label="Berita selanjutnya"><i class="ti ti-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Grid berita terbaru -->
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold t-strong">Berita Terkini</h3>
+                <span class="text-xs t-subtle">4 publikasi pilihan</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="news-grid">
+
+                <article class="news-card group card card-hover overflow-hidden flex flex-col" data-category="berita">
+                  <div class="aspect-[16/9] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80"
+                      alt="Rapat koordinasi evaluasi SPBE" class="img-zoom w-full h-full object-cover" />
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-2.5">
+                      <span class="cat cat-berita">Berita Daerah</span>
+                      <span class="t-subtle text-xs">· 10 Nov 2026</span>
+                    </div>
+                    <h4 class="font-bold t-strong leading-snug line-clamp-2 mb-2 cursor-pointer hover:text-[var(--brand-ink)]"
+                      onclick="readArticle('Evaluasi SPBE')">
+                      Dinas Gelar Rapat Koordinasi Akselerasi Kematangan SPBE Bersama Seluruh OPD
+                    </h4>
+                    <p class="text-sm t-muted line-clamp-2 leading-relaxed">
+                      Pertemuan strategis membedah indikator pemenuhan arsitektur SPBE daerah dan interoperabilitas
+                      data sektoral.
+                    </p>
+                    <div class="mt-auto pt-4 flex items-center justify-between text-xs">
+                      <span class="t-subtle">Bidang Aptika · 428 dibaca</span>
+                      <button onclick="readArticle('Evaluasi SPBE')" class="link">Baca <i
+                          class="ti ti-arrow-right"></i></button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news-card group card card-hover overflow-hidden flex flex-col" data-category="siaran">
+                  <div class="aspect-[16/9] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80"
+                      alt="Sosialisasi literasi digital" class="img-zoom w-full h-full object-cover" />
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-2.5">
+                      <span class="cat cat-siaran">Siaran Pers</span>
+                      <span class="t-subtle text-xs">· 08 Nov 2026</span>
+                    </div>
+                    <h4 class="font-bold t-strong leading-snug line-clamp-2 mb-2 cursor-pointer hover:text-[var(--brand-ink)]"
+                      onclick="readArticle('Literasi Digital')">
+                      Perkuat Ketahanan Siber, Diskominfosandi Latih Ratusan Pengelola Website Desa
+                    </h4>
+                    <p class="text-sm t-muted line-clamp-2 leading-relaxed">
+                      Pelatihan intensif penanganan kerentanan sistem web dan manajemen konten informasi publik bagi
+                      aparatur desa.
+                    </p>
+                    <div class="mt-auto pt-4 flex items-center justify-between text-xs">
+                      <span class="t-subtle">Bidang Persandian · 612 dibaca</span>
+                      <button onclick="readArticle('Literasi Digital')" class="link">Baca <i
+                          class="ti ti-arrow-right"></i></button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news-card group card card-hover overflow-hidden flex flex-col"
+                  data-category="pengumuman">
+                  <div class="aspect-[16/9] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                      alt="Pengumuman uji publik DIP" class="img-zoom w-full h-full object-cover" />
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-2.5">
+                      <span class="cat cat-pengumuman">Pengumuman</span>
+                      <span class="t-subtle text-xs">· 06 Nov 2026</span>
+                    </div>
+                    <h4 class="font-bold t-strong leading-snug line-clamp-2 mb-2 cursor-pointer hover:text-[var(--brand-ink)]"
+                      onclick="readArticle('Daftar Informasi Publik')">
+                      Pengumuman Daftar Informasi Publik (DIP) Serta Informasi yang Dikecualikan 2026
+                    </h4>
+                    <p class="text-sm t-muted line-clamp-2 leading-relaxed">
+                      PPID Utama merilis secara resmi rekapitulasi dokumen informasi berkala yang dapat diakses publik.
+                    </p>
+                    <div class="mt-auto pt-4 flex items-center justify-between text-xs">
+                      <span class="t-subtle">PPID Utama · 890 dibaca</span>
+                      <button onclick="readArticle('Daftar Informasi Publik')" class="link">Baca <i
+                          class="ti ti-arrow-right"></i></button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news-card group card card-hover overflow-hidden flex flex-col" data-category="berita">
+                  <div class="aspect-[16/9] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80"
+                      alt="Forum satu data" class="img-zoom w-full h-full object-cover" />
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-2.5">
+                      <span class="cat cat-berita">Berita Daerah</span>
+                      <span class="t-subtle text-xs">· 03 Nov 2026</span>
+                    </div>
+                    <h4 class="font-bold t-strong leading-snug line-clamp-2 mb-2 cursor-pointer hover:text-[var(--brand-ink)]"
+                      onclick="readArticle('Satu Data')">
+                      Dinas Kominfo Selenggarakan Forum Satu Data Daerah Guna Penguatan Data Pembangunan
+                    </h4>
+                    <p class="text-sm t-muted line-clamp-2 leading-relaxed">
+                      Sinergi walidata untuk mewujudkan metadata statistik sektoral yang valid dan terintegrasi antar
+                      OPD.
+                    </p>
+                    <div class="mt-auto pt-4 flex items-center justify-between text-xs">
+                      <span class="t-subtle">Bidang Statistik · 340 dibaca</span>
+                      <button onclick="readArticle('Satu Data')" class="link">Baca <i
+                          class="ti ti-arrow-right"></i></button>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-36" id="agenda">
+
+            <div class="card">
+              <div class="flex items-center justify-between px-5 py-4 border-b bd">
+                <h3 class="font-bold t-strong flex items-center gap-2">
+                  <i class="ti ti-calendar-event t-brand text-lg"></i> Agenda Kegiatan
+                </h3>
+                <span class="chip chip-neutral">Minggu ini</span>
+              </div>
+              <ul class="divide-y [&>*]:border-[var(--border)]">
+                <li class="flex gap-4 px-5 py-4">
+                  <div class="w-12 shrink-0 text-center rounded-lg border bd py-1.5">
+                    <div class="text-[10px] font-bold uppercase t-subtle">Nov</div>
+                    <div class="text-lg font-extrabold t-strong leading-none mt-0.5">11</div>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-sm font-semibold t-strong leading-snug line-clamp-2">Rapat Harmonisasi Aplikasi
+                      &amp; Integrasi Jaringan SPBE</h4>
+                    <p class="text-xs t-subtle mt-1">09.00 WIB · R. Rapat Kadis</p>
+                  </div>
+                </li>
+                <li class="flex gap-4 px-5 py-4">
+                  <div class="w-12 shrink-0 text-center rounded-lg border bd py-1.5">
+                    <div class="text-[10px] font-bold uppercase t-subtle">Nov</div>
+                    <div class="text-lg font-extrabold t-strong leading-none mt-0.5">12</div>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-sm font-semibold t-strong leading-snug line-clamp-2">Bimtek Penyusunan Metadata
+                      Statistik Sektoral Daerah</h4>
+                    <p class="text-xs t-subtle mt-1">13.30 WIB · Aula Bappeda</p>
+                  </div>
+                </li>
+                <li class="flex gap-4 px-5 py-4">
+                  <div class="w-12 shrink-0 text-center rounded-lg border bd py-1.5">
+                    <div class="text-[10px] font-bold uppercase t-subtle">Nov</div>
+                    <div class="text-lg font-extrabold t-strong leading-none mt-0.5">14</div>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="text-sm font-semibold t-strong leading-snug line-clamp-2">Sosialisasi Perlindungan Data
+                      Pribadi (PDP) Sektor Publik</h4>
+                    <p class="text-xs t-subtle mt-1">08.30 WIB · Gedung Diklat</p>
+                  </div>
+                </li>
+              </ul>
+              <div class="px-5 py-3 border-t bd">
+                <button onclick="openInfoModal('Agenda Lengkap')" class="link w-full justify-center py-1">
+                  Lihat kalender lengkap <i class="ti ti-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-[var(--radius)] p-6 text-white bg-[var(--lapor)] relative overflow-hidden">
+              <i class="ti ti-message-report absolute -right-4 -bottom-6 text-[140px] text-white/[.07]"
+                aria-hidden="true"></i>
+              <div class="relative">
+                <span class="text-[11px] font-bold uppercase tracking-[.08em] text-white/80">Layanan
+                  Pengaduan</span>
+                <h4 class="font-bold text-lg mt-1.5 mb-1.5">Aplikasi SP4N-LAPOR!</h4>
+                <p class="text-sm text-white/75 mb-5 leading-relaxed">
+                  Unduh aplikasi LAPOR! di Google Play dan App Store untuk melapor kapan saja.
+                </p>
+                <button onclick="openLaporModal()" class="btn btn-white-lapor w-full">
+                  <i class="ti ti-message-dots"></i> Buat Laporan Online
+                </button>
+              </div>
+            </div>
+
+            <div class="card overflow-hidden">
+              <div class="flex items-center justify-between px-5 py-4 border-b bd">
+                <span class="text-sm font-bold t-strong">GPR Kominfo RI</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider t-subtle">Sindikasi Nasional</span>
+              </div>
+              <div class="p-3">
+                <script type="text/javascript" src="https://widget.komdigi.go.id/gpr-widget-kominfo.min.js"
+                  defer=""></script>
+                <div id="gpr-kominfo-widget-container"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         7. SAMBUTAN KEPALA DINAS
+         ========================================================= -->
+    <section class="py-16 sm:py-20 surface border-y bd" id="sambutan">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+          <figure class="lg:col-span-5">
+            <div class="relative rounded-[18px] overflow-hidden aspect-[4/5] max-w-md mx-auto lg:mx-0 surface-2">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
+                alt="Kepala Dinas" class="w-full h-full object-cover object-top" />
+              <figcaption
+                class="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 backdrop-blur px-4 py-3">
+                <div class="font-bold text-gray-900 text-[15px]">Dr. H. Ahmad Fauzi, S.Kom., M.T.</div>
+                <div class="text-xs text-gray-500 mt-0.5">Kepala Dinas · NIP. 19780514 200212 1 003</div>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="lg:col-span-7">
+            <span class="eyebrow">Sambutan Kepala Dinas</span>
+            <blockquote class="mt-4">
+              <p class="text-2xl sm:text-[1.75rem] font-extrabold t-strong tracking-tight leading-snug">
+                “Mewujudkan pelayanan publik berdampak nyata berbasis sistem pemerintahan terintegrasi.”
+              </p>
+            </blockquote>
+            <div class="mt-6 space-y-4 lead">
+              <p>Assalamu’alaikum Warahmatullahi Wabarakatuh, salam sejahtera untuk kita semua.</p>
+              <p>
+                Selamat datang di Portal Resmi Dinas Komunikasi, Informatika, Statistik dan Persandian. Sebagai
+                perangkat daerah yang mengemban amanah di bidang komunikasi dan digitalisasi, kami berkomitmen
+                menghadirkan transparansi informasi dan kemudahan akses layanan bagi seluruh masyarakat serta
+                antar-instansi pemerintah.
+              </p>
+              <p>
+                Melalui penerapan Sistem Pemerintahan Berbasis Elektronik (SPBE), kami bertekad mempercepat
+                transformasi birokrasi yang lincah, berintegritas, bebas pungutan liar, dan berorientasi pada kepuasan
+                masyarakat.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t bd flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="icon-box"><i class="ti ti-rosette-discount-check"></i></div>
+                <div>
+                  <div class="text-sm font-bold t-strong">Maklumat Pelayanan Terakreditasi</div>
+                  <div class="text-xs t-subtle">Standar Pelayanan Prima ISO 9001:2015</div>
+                </div>
+              </div>
+              <button onclick="scrollToSection('profil')" class="btn btn-outline">
+                Profil lengkap OPD <i class="ti ti-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         8. PROFIL PERANGKAT DAERAH (TABS)
+         ========================================================= -->
+    <section class="py-16 sm:py-20" id="profil">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-8">
+          <span class="eyebrow">Mengenal Instansi</span>
+          <h2 class="h-section mt-2">Profil Perangkat Daerah</h2>
+          <p class="lead mt-2">Komitmen, landasan kerja, serta tata kelola organisasi dalam melayani masyarakat dan
+            pemerintah daerah.</p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="utabs px-3 sm:px-5" role="tablist" id="profil-tabs">
+            <button onclick="switchProfilTab('visi-misi')" id="btn-tab-visi-misi" role="tab"
+              aria-selected="true">Visi &amp; Misi</button>
+            <button onclick="switchProfilTab('tupoksi')" id="btn-tab-tupoksi" role="tab" aria-selected="false">Tugas
+              Pokok &amp; Fungsi</button>
+            <button onclick="switchProfilTab('struktur')" id="btn-tab-struktur" role="tab"
+              aria-selected="false">Struktur Organisasi</button>
+            <button onclick="switchProfilTab('sejarah')" id="btn-tab-sejarah" role="tab" aria-selected="false">Dasar
+              Hukum &amp; Sejarah</button>
+          </div>
+
+          <!-- Visi & Misi -->
+          <div id="tab-content-visi-misi" class="profil-tab-pane p-6 sm:p-8" role="tabpanel">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-12">
+              <div class="md:col-span-2">
+                <div class="text-xs font-bold uppercase tracking-[.08em] t-subtle mb-3">Visi</div>
+                <p class="text-xl font-bold t-strong leading-snug">
+                  “Terwujudnya pemerintahan digital yang terpadu, transparan, dan pelayanan publik prima yang berdaya
+                  saing.”
+                </p>
+                <p class="text-sm t-muted leading-relaxed mt-4">
+                  Menjadikan teknologi informasi dan keterbukaan informasi sebagai akselerator pertumbuhan ekonomi,
+                  akuntabilitas birokrasi, dan kesejahteraan masyarakat daerah.
+                </p>
+              </div>
+              <div class="md:col-span-3">
+                <div class="text-xs font-bold uppercase tracking-[.08em] t-subtle mb-3">Misi</div>
+                <ol class="space-y-0 divide-y [&>*]:border-[var(--border)]">
+                  <li class="flex gap-4 py-3.5 first:pt-0">
+                    <span class="text-sm font-extrabold t-brand tabular-nums w-6 shrink-0">01</span>
+                    <span class="text-sm t-muted leading-relaxed">Mewujudkan infrastruktur jaringan intra-pemerintah
+                      daerah yang andal, aman, dan menjangkau hingga pelosok desa.</span>
+                  </li>
+                  <li class="flex gap-4 py-3.5">
+                    <span class="text-sm font-extrabold t-brand tabular-nums w-6 shrink-0">02</span>
+                    <span class="text-sm t-muted leading-relaxed">Mengakselerasi keterpaduan layanan Sistem
+                      Pemerintahan Berbasis Elektronik (SPBE) antar-perangkat daerah.</span>
+                  </li>
+                  <li class="flex gap-4 py-3.5">
+                    <span class="text-sm font-extrabold t-brand tabular-nums w-6 shrink-0">03</span>
+                    <span class="text-sm t-muted leading-relaxed">Meningkatkan keterbukaan informasi publik dan
+                      pengelolaan komunikasi publik yang edukatif dan solutif.</span>
+                  </li>
+                  <li class="flex gap-4 py-3.5 last:pb-0">
+                    <span class="text-sm font-extrabold t-brand tabular-nums w-6 shrink-0">04</span>
+                    <span class="text-sm t-muted leading-relaxed">Mengoptimalkan tata kelola Satu Data Statistik
+                      Sektoral dan ketahanan keamanan siber daerah (CSIRT).</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tupoksi -->
+          <div id="tab-content-tupoksi" class="profil-tab-pane hidden p-6 sm:p-8" role="tabpanel">
+            <div class="max-w-3xl">
+              <div class="text-xs font-bold uppercase tracking-[.08em] t-subtle mb-3">Tugas Pokok</div>
+              <p class="text-sm sm:text-[15px] t-muted leading-relaxed">
+                Dinas Komunikasi, Informatika, Statistik dan Persandian mempunyai tugas pokok membantu
+                Gubernur/Bupati dalam menyelenggarakan urusan pemerintahan bidang komunikasi dan informatika, bidang
+                statistik, dan bidang persandian yang menjadi kewenangan daerah.
+              </p>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-[.08em] t-subtle mt-8 mb-4">Fungsi Utama</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl border bd p-5">
+                <div class="text-sm font-bold t-strong mb-1">Perumusan Kebijakan Teknis</div>
+                <p class="text-sm t-muted">Penyusunan regulasi, arsitektur SPBE, serta rencana induk TIK daerah.</p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-sm font-bold t-strong mb-1">Pelaksanaan Layanan Komunikasi Publik</div>
+                <p class="text-sm t-muted">Pengelolaan saluran informasi resmi, siaran pers, kemitraan media, dan PPID.
+                </p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-sm font-bold t-strong mb-1">Pengelolaan Infrastruktur &amp; Aplikasi</div>
+                <p class="text-sm t-muted">Penyediaan data center, cloud hosting, jaringan internet dinas, dan
+                  integrasi aplikasi.</p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-sm font-bold t-strong mb-1">Statistik Sektoral &amp; Persandian</div>
+                <p class="text-sm t-muted">Penyelenggaraan walidata daerah, fasilitasi TTE BSrE, dan operasionalisasi
+                  CSIRT.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Struktur -->
+          <div id="tab-content-struktur" class="profil-tab-pane hidden p-6 sm:p-8" role="tabpanel">
+            <p class="text-sm t-muted mb-6">Berdasarkan Peraturan Daerah tentang Susunan Organisasi dan Tata Kerja
+              (SOTK).</p>
+
+            <div class="rounded-xl p-5 mb-4 text-white bg-[#0b4e43] flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg bg-white/15 grid place-items-center text-xl"><i class="ti ti-user-star"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-[.08em] text-emerald-200">Unsur Pimpinan</div>
+                <div class="font-bold">Kepala Dinas &amp; Sekretariat Dinas</div>
+                <div class="text-xs text-white/70 mt-0.5">Subbagian Umum, Kepegawaian, Perencanaan Program, dan
+                  Pengelolaan Keuangan</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="rounded-xl border bd p-5">
+                <div class="text-[11px] font-bold uppercase tracking-[.08em] t-brand">Bidang I</div>
+                <div class="text-sm font-bold t-strong mt-1">Informasi &amp; Komunikasi Publik</div>
+                <p class="text-xs t-muted mt-2 leading-relaxed">Pengelolaan opini publik, kemitraan media, PPID, dan
+                  konten saluran publik.</p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-[11px] font-bold uppercase tracking-[.08em] t-brand">Bidang II</div>
+                <div class="text-sm font-bold t-strong mt-1">Aplikasi Informatika (Aptika)</div>
+                <p class="text-xs t-muted mt-2 leading-relaxed">Pengembangan aplikasi SPBE, integrasi sistem, hosting,
+                  dan data center.</p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-[11px] font-bold uppercase tracking-[.08em] t-brand">Bidang III</div>
+                <div class="text-sm font-bold t-strong mt-1">Statistik Sektoral</div>
+                <p class="text-xs t-muted mt-2 leading-relaxed">Penyelenggaraan walidata daerah, portal Satu Data, dan
+                  metadata statistik.</p>
+              </div>
+              <div class="rounded-xl border bd p-5">
+                <div class="text-[11px] font-bold uppercase tracking-[.08em] t-brand">Bidang IV</div>
+                <div class="text-sm font-bold t-strong mt-1">Persandian &amp; CSIRT</div>
+                <p class="text-xs t-muted mt-2 leading-relaxed">Pengamanan informasi, tata kelola TTE BSrE, dan
+                  tanggap darurat insiden siber.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dasar Hukum -->
+          <div id="tab-content-sejarah" class="profil-tab-pane hidden p-6 sm:p-8" role="tabpanel">
+            <div class="text-xs font-bold uppercase tracking-[.08em] t-subtle mb-4">Landasan Yuridis Pembentukan</div>
+            <ul class="divide-y [&>*]:border-[var(--border)] max-w-3xl">
+              <li class="flex gap-3 py-3 first:pt-0"><i class="ti ti-gavel t-brand mt-0.5"></i><span
+                  class="text-sm t-muted">Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah.</span></li>
+              <li class="flex gap-3 py-3"><i class="ti ti-gavel t-brand mt-0.5"></i><span
+                  class="text-sm t-muted">Peraturan Presiden Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis
+                  Elektronik (SPBE).</span></li>
+              <li class="flex gap-3 py-3"><i class="ti ti-gavel t-brand mt-0.5"></i><span
+                  class="text-sm t-muted">Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik
+                  (KIP).</span></li>
+              <li class="flex gap-3 py-3"><i class="ti ti-gavel t-brand mt-0.5"></i><span
+                  class="text-sm t-muted">Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia.</span>
+              </li>
+              <li class="flex gap-3 py-3 last:pb-0"><i class="ti ti-gavel t-brand mt-0.5"></i><span
+                  class="text-sm t-muted">Peraturan Daerah tentang Pembentukan dan Susunan Perangkat Daerah.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         9. PROGRAM UNGGULAN
+         ========================================================= -->
+    <section class="py-16 sm:py-20 surface border-y bd" id="program">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="eyebrow">Inisiatif Strategis</span>
+            <h2 class="h-section mt-2">Program Unggulan</h2>
+            <p class="lead mt-2">Menuju daerah digital melalui program strategis Dinas Komunikasi dan Informatika.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <button onclick="openInfoModal('Ekosistem Data')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-database-share"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Ekosistem Data</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Portal terintegrasi untuk pengelolaan, keterbukaan, dan kemudahan akses data bagi warga dan pemerintah
+              daerah.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+          <button onclick="openInfoModal('Portal Resmi Terpadu')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-world"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Portal Resmi Terpadu</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Website resmi pemerintah daerah bertransformasi menjadi portal informasi dan layanan publik terintegrasi
+              untuk berbagai kebutuhan kedinasan.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+          <button onclick="openInfoModal('Aplikasi Warga Digital')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-device-mobile"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Aplikasi Warga Digital</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Aplikasi mobile terpadu sebagai pusat layanan publik digital, sarana aspirasi, hingga informasi program
+              bantuan sosial daerah.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+          <button onclick="openInfoModal('Desa Digital')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-building-community"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Desa Digital</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Mempersempit kesenjangan digital pedesaan melalui akses internet, literasi digital masyarakat, dan
+              digitalisasi administrasi desa.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+          <button onclick="openInfoModal('Satu Data Kependudukan')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-users-group"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Satu Data Kependudukan</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Integrasi pendataan kependudukan berbasis NIK agar penyaluran jaminan sosial dan penanggulangan
+              kemiskinan lebih tepat sasaran.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+          <button onclick="openInfoModal('Pusat Komando (Command Center)')"
+            class="group card card-hover text-left p-6 sm:p-7 flex flex-col">
+            <div class="icon-box icon-box-lg mb-6"><i class="ti ti-screen-share"></i></div>
+            <h3 class="text-lg font-bold t-strong mb-2">Pusat Komando (Command Center)</h3>
+            <p class="text-sm t-muted leading-relaxed mb-6">
+              Visualisasi dan integrasi data lintas sektor secara real-time untuk mendukung pimpinan merumuskan
+              kebijakan yang cepat dan terukur.
+            </p>
+            <span class="link mt-auto">Selengkapnya <i class="ti ti-arrow-right"></i></span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         10. INDIKATOR KINERJA
+         ========================================================= -->
+    <section class="py-16 sm:py-20 bg-[#0b4e43] text-white relative overflow-hidden" id="kinerja">
+      <div class="absolute inset-0 opacity-[.06] pointer-events-none"
+        style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 22px 22px;"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-[.08em] text-emerald-200">Capaian &amp;
+            Akuntabilitas</span>
+          <h2 class="text-[clamp(1.5rem,1.15rem+1.1vw,2rem)] font-extrabold tracking-tight mt-2">Indikator Kinerja
+            &amp; Kualitas Pelayanan</h2>
+          <p class="text-white/70 mt-2 leading-relaxed">Pengukuran kinerja berdasarkan survei kepuasan masyarakat dan
+            evaluasi Kementerian PANRB serta BSSN.</p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 rounded-[var(--radius)] overflow-hidden">
+          <div class="bg-[#0b4e43] p-6 sm:p-7">
+            <div class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">91,82</div>
+            <div class="font-bold mt-3">Indeks Kepuasan Masyarakat</div>
+            <div class="text-sm text-white/65 mt-1">Kategori A (Sangat Baik) · 1.840 responden</div>
+          </div>
+          <div class="bg-[#0b4e43] p-6 sm:p-7">
+            <div class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">4,24</div>
+            <div class="font-bold mt-3">Indeks Kematangan SPBE</div>
+            <div class="text-sm text-white/65 mt-1">Predikat Memuaskan · Evaluasi KemenPAN-RB</div>
+          </div>
+          <div class="bg-[#0b4e43] p-6 sm:p-7">
+            <div class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">99,4%</div>
+            <div class="font-bold mt-3">Tindak Lanjut Aduan</div>
+            <div class="text-sm text-white/65 mt-1">Rata-rata 2,1 hari kerja · SP4N-LAPOR!</div>
+          </div>
+          <div class="bg-[#0b4e43] p-6 sm:p-7">
+            <div class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">100%</div>
+            <div class="font-bold mt-3">Kepatuhan PPID &amp; KIP</div>
+            <div class="text-sm text-white/65 mt-1">Badan Publik Informatif · Komisi Informasi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         11. REPOSITORI DOKUMEN
+         ========================================================= -->
+    <section class="py-16 sm:py-20" id="dokumen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div class="max-w-2xl">
+            <span class="eyebrow">Transparansi Informasi</span>
+            <h2 class="h-section mt-2">Repositori Dokumen &amp; Regulasi</h2>
+            <p class="lead mt-2">Unduh dokumen perencanaan, akuntabilitas kinerja, anggaran, serta peraturan daerah
+              secara resmi.</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 t-subtle"></i>
+            <input type="search" id="doc-search-input" oninput="filterDocuments()" placeholder="Cari nama dokumen…"
+              class="input pl-9" aria-label="Cari dokumen" />
+          </div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="table w-full text-sm" id="table-documents">
+              <thead>
+                <tr>
+                  <th>Judul Dokumen</th>
+                  <th class="hidden sm:table-cell">Kategori</th>
+                  <th class="hidden md:table-cell">Tahun</th>
+                  <th class="hidden lg:table-cell">Ukuran</th>
+                  <th class="text-right"><span class="sr-only">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="doc-tbody">
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-type-pdf"></i></div>
+                      <div>
+                        <div class="font-semibold t-strong">Rencana Strategis (RENSTRA) Dinas 2024–2026</div>
+                        <div class="text-xs t-subtle sm:hidden mt-0.5">Perencanaan · 2026 · 4.2 MB</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden sm:table-cell"><span class="chip">Perencanaan</span></td>
+                  <td class="hidden md:table-cell t-muted tabular-nums">2026</td>
+                  <td class="hidden lg:table-cell t-subtle tabular-nums">4.2 MB</td>
+                  <td class="text-right">
+                    <button onclick="downloadDoc('RENSTRA-2026.pdf')" class="btn btn-sm btn-outline">
+                      <i class="ti ti-download"></i><span class="hidden sm:inline">Unduh</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-type-pdf"></i></div>
+                      <div>
+                        <div class="font-semibold t-strong">Laporan Kinerja Instansi Pemerintah (LKjIP / SAKIP) TA
+                          2025</div>
+                        <div class="text-xs t-subtle sm:hidden mt-0.5">Akuntabilitas · 2025 · 3.8 MB</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden sm:table-cell"><span class="chip">Akuntabilitas</span></td>
+                  <td class="hidden md:table-cell t-muted tabular-nums">2025</td>
+                  <td class="hidden lg:table-cell t-subtle tabular-nums">3.8 MB</td>
+                  <td class="text-right">
+                    <button onclick="downloadDoc('LKJIP-2025.pdf')" class="btn btn-sm btn-outline">
+                      <i class="ti ti-download"></i><span class="hidden sm:inline">Unduh</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-type-pdf"></i></div>
+                      <div>
+                        <div class="font-semibold t-strong">Dokumen Pelaksanaan Anggaran (DPA) Murni 2026</div>
+                        <div class="text-xs t-subtle sm:hidden mt-0.5">Keuangan APBD · 2026 · 8.5 MB</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden sm:table-cell"><span class="chip">Keuangan APBD</span></td>
+                  <td class="hidden md:table-cell t-muted tabular-nums">2026</td>
+                  <td class="hidden lg:table-cell t-subtle tabular-nums">8.5 MB</td>
+                  <td class="text-right">
+                    <button onclick="downloadDoc('DPA-2026.pdf')" class="btn btn-sm btn-outline">
+                      <i class="ti ti-download"></i><span class="hidden sm:inline">Unduh</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-type-pdf"></i></div>
+                      <div>
+                        <div class="font-semibold t-strong">Standar Operasional Prosedur (SOP) Pelayanan Informasi
+                          Publik PPID</div>
+                        <div class="text-xs t-subtle sm:hidden mt-0.5">Standar Pelayanan · 2026 · 2.1 MB</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden sm:table-cell"><span class="chip">Standar Pelayanan</span></td>
+                  <td class="hidden md:table-cell t-muted tabular-nums">2026</td>
+                  <td class="hidden lg:table-cell t-subtle tabular-nums">2.1 MB</td>
+                  <td class="text-right">
+                    <button onclick="downloadDoc('SOP-PPID-2026.pdf')" class="btn btn-sm btn-outline">
+                      <i class="ti ti-download"></i><span class="hidden sm:inline">Unduh</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-type-pdf"></i></div>
+                      <div>
+                        <div class="font-semibold t-strong">Peraturan Gubernur/Bupati tentang Tata Kelola SPBE Daerah
+                        </div>
+                        <div class="text-xs t-subtle sm:hidden mt-0.5">Regulasi Perkada · 2025 · 1.9 MB</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden sm:table-cell"><span class="chip">Regulasi Perkada</span></td>
+                  <td class="hidden md:table-cell t-muted tabular-nums">2025</td>
+                  <td class="hidden lg:table-cell t-subtle tabular-nums">1.9 MB</td>
+                  <td class="text-right">
+                    <button onclick="downloadDoc('Perkada-SPBE.pdf')" class="btn btn-sm btn-outline">
+                      <i class="ti ti-download"></i><span class="hidden sm:inline">Unduh</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="doc-empty" class="hidden px-5 py-10 text-center text-sm t-subtle">
+            <i class="ti ti-file-off text-2xl block mb-2"></i>
+            Tidak ada dokumen yang cocok dengan pencarian Anda.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         12. GALERI
+         ========================================================= -->
+    <section class="py-16 sm:py-20 surface border-y bd" id="galeri">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div class="max-w-2xl">
+            <span class="eyebrow">Dokumentasi</span>
+            <h2 class="h-section mt-2">Galeri Kegiatan</h2>
+            <p class="lead mt-2">Potret pelaksanaan program, sosialisasi, dan pelayanan langsung kepada masyarakat.</p>
+          </div>
+          <button onclick="openInfoModal('Galeri Selengkapnya')" class="btn btn-outline self-start md:self-auto">
+            Lihat semua (48+) <i class="ti ti-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <button class="group text-left"
+            onclick="viewPhoto('Sosialisasi SPBE Bersama Seluruh Kepala OPD', 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80')">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden surface-2">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+                alt="Sosialisasi SPBE" class="img-zoom w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 text-sm font-semibold t-strong line-clamp-2 group-hover:text-[var(--brand-ink)]">
+              Sosialisasi SPBE Bersama Seluruh Kepala OPD</div>
+          </button>
+
+          <button class="group text-left"
+            onclick="viewPhoto('Bimbingan Teknis Keamanan Siber & CSIRT', 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80')">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden surface-2">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80"
+                alt="Bimtek CSIRT" class="img-zoom w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 text-sm font-semibold t-strong line-clamp-2 group-hover:text-[var(--brand-ink)]">Bimtek
+              Keamanan Siber &amp; CSIRT</div>
+          </button>
+
+          <button class="group text-left"
+            onclick="viewPhoto('Pelayanan Konsultasi Domain dan TTE Pegawai', 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80')">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden surface-2">
+              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80"
+                alt="Pelayanan pegawai" class="img-zoom w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 text-sm font-semibold t-strong line-clamp-2 group-hover:text-[var(--brand-ink)]">
+              Pelayanan Konsultasi Domain &amp; TTE</div>
+          </button>
+
+          <button class="group text-left"
+            onclick="viewPhoto('Monitoring Jaringan Internet Desa Terpencil', 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80')">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden surface-2">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"
+                alt="Monitoring internet" class="img-zoom w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 text-sm font-semibold t-strong line-clamp-2 group-hover:text-[var(--brand-ink)]">
+              Monitoring Jaringan Internet Desa Terpencil</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         13. KONTAK
+         ========================================================= -->
+    <section class="py-16 sm:py-20" id="kontak">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <div class="lg:col-span-6 xl:col-span-7">
+            <span class="eyebrow">Hubungi Kami</span>
+            <h2 class="h-section mt-2">Pusat Informasi &amp; Layanan Terpadu</h2>
+            <p class="lead mt-2 max-w-xl">Kunjungi kantor dinas kami atau hubungi kanal layanan bantuan resmi berikut.
+            </p>
+
+            <dl class="mt-8 card divide-y [&>*]:border-[var(--border)]">
+              <div class="flex gap-4 p-5">
+                <div class="icon-box"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <dt class="text-sm font-bold t-strong">Alamat Kantor</dt>
+                  <dd class="text-sm t-muted mt-0.5">Jl. Pahlawan No. 45, Kompleks Perkantoran Pemerintah Daerah,
+                    Gedung B Lantai 2–3</dd>
+                </div>
+              </div>
+              <div class="flex gap-4 p-5">
+                <div class="icon-box"><i class="ti ti-clock"></i></div>
+                <div>
+                  <dt class="text-sm font-bold t-strong">Jam Operasional</dt>
+                  <dd class="text-sm t-muted mt-0.5">Senin–Kamis 07.30–16.00 WIB · Jumat 07.30–16.30 WIB</dd>
+                </div>
+              </div>
+              <div class="flex gap-4 p-5">
+                <div class="icon-box"><i class="ti ti-phone"></i></div>
+                <div>
+                  <dt class="text-sm font-bold t-strong">Telepon &amp; WhatsApp</dt>
+                  <dd class="text-sm t-muted mt-0.5">(021) 8876-5432 · Helpdesk WA 0812-3456-7890</dd>
+                </div>
+              </div>
+              <div class="flex gap-4 p-5">
+                <div class="icon-box"><i class="ti ti-mail"></i></div>
+                <div>
+                  <dt class="text-sm font-bold t-strong">Email Resmi</dt>
+                  <dd class="text-sm t-muted mt-0.5">diskominfo@daerah.go.id · ppid.diskominfo@daerah.go.id</dd>
+                </div>
+              </div>
+            </dl>
+
+            <div class="mt-4 rounded-xl border p-4 flex gap-3"
+              style="border-color: var(--brand-100); background: var(--brand-50);">
+              <i class="ti ti-shield-check text-xl t-brand shrink-0"></i>
+              <p class="text-sm t-muted">
+                <strong class="t-strong">Zona Integritas WBK / WBBM.</strong> Seluruh pelayanan publik tidak dipungut
+                biaya. Laporkan jika ada indikasi pungutan liar.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 xl:col-span-5 card p-6 sm:p-8">
+            <h3 class="text-lg font-bold t-strong">Kirim Pesan</h3>
+            <p class="text-sm t-subtle mt-1 mb-6">Pertanyaan umum atau permohonan pendampingan teknis OPD.</p>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="label" for="c-nama">Nama lengkap</label>
+                <input id="c-nama" type="text" required placeholder="Contoh: Budi Prasetyo" class="input" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="label" for="c-hp">No. WhatsApp</label>
+                  <input id="c-hp" type="tel" required placeholder="08xxxxxxxxxx" class="input" />
+                </div>
+                <div>
+                  <label class="label" for="c-email">Email</label>
+                  <input id="c-email" type="email" required placeholder="nama@email.com" class="input" />
+                </div>
+              </div>
+              <div>
+                <label class="label" for="c-kategori">Kategori layanan</label>
+                <select id="c-kategori" class="input">
+                  <option>Informasi Publik &amp; PPID</option>
+                  <option>Fasilitasi Sertifikat TTE / BSrE</option>
+                  <option>Permohonan Subdomain / Hosting OPD</option>
+                  <option>Dukungan Jaringan Internet OPD</option>
+                  <option>Aspirasi / Saran Layanan</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="c-pesan">Pesan</label>
+                <textarea id="c-pesan" required rows="4" placeholder="Tuliskan pesan atau kebutuhan Anda…"
+                  class="input"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-full">
+                <i class="ti ti-send"></i> Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         14. SURVEI KEPUASAN (IKM)
+         ========================================================= -->
+    <section class="pb-16 sm:pb-20" id="survei-ikm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="card p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="eyebrow">Survei Kepuasan Masyarakat</span>
+            <h3 class="text-lg font-bold t-strong mt-1.5">Bagaimana penilaian Anda terhadap portal ini?</h3>
+            <p class="text-sm t-subtle mt-1">Partisipasi Anda membantu kami meningkatkan mutu layanan informasi publik.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="ikm-rating-group">
+            <button onclick="submitIKM('Sangat Puas')" class="btn btn-outline"><i
+                class="ti ti-mood-happy"></i>Sangat Puas</button>
+            <button onclick="submitIKM('Puas')" class="btn btn-outline"><i class="ti ti-mood-smile"></i>Puas</button>
+            <button onclick="submitIKM('Cukup')" class="btn btn-outline"><i
+                class="ti ti-mood-empty"></i>Cukup</button>
+            <button onclick="submitIKM('Kurang Puas')" class="btn btn-outline"><i class="ti ti-mood-sad"></i>Kurang
+              Puas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       15. FOOTER
+       ========================================================= -->
+  <footer class="bg-[#0a1412] text-gray-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#0b4e43] text-white grid place-items-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l7 4v6c0 5.25 -3.5 9.74 -7 10c-3.5 -0.26 -7 -4.75 -7 -10v-6l7 -4z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-white leading-snug">Dinas Komunikasi, Informatika, Statistik dan Persandian
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">Pemerintah Provinsi / Kabupaten</div>
+            </div>
+          </div>
+          <p class="leading-relaxed max-w-md">
+            Portal resmi pelayanan informasi dan komunikasi publik, infrastruktur teknologi informasi, satu data
+            daerah, serta keamanan informasi dan persandian pemerintah daerah.
+          </p>
+          <div class="flex items-center gap-2">
+            <a href="#" class="icon-btn border border-white/15 hover:bg-white/10 hover:text-white"
+              aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+            <a href="#" class="icon-btn border border-white/15 hover:bg-white/10 hover:text-white"
+              aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+            <a href="#" class="icon-btn border border-white/15 hover:bg-white/10 hover:text-white"
+              aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+            <a href="#" class="icon-btn border border-white/15 hover:bg-white/10 hover:text-white"
+              aria-label="X (Twitter)"><i class="ti ti-brand-x"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-semibold mb-4">Menu Utama</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="#profil" onclick="switchProfilTab('visi-misi'); scrollToSection('profil')"
+                class="hover:text-white transition">Visi &amp; Misi</a></li>
+            <li><a href="#profil" onclick="switchProfilTab('struktur'); scrollToSection('profil')"
+                class="hover:text-white transition">Struktur Organisasi</a></li>
+            <li><a href="#sambutan" onclick="scrollToSection('sambutan')" class="hover:text-white transition">Profil
+                Kepala Dinas</a></li>
+            <li><a href="#kinerja" onclick="scrollToSection('kinerja')" class="hover:text-white transition">Indikator
+                Kinerja</a></li>
+            <li><a href="dashboard-sample.html" class="text-emerald-300 hover:text-emerald-200 transition">Dashboard
+                Admin</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-semibold mb-4">Layanan</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#lapor" onclick="openLaporModal()" class="hover:text-white transition">SP4N-LAPOR!</a></li>
+            <li><a href="#ppid" onclick="openInfoModal('PPID')" class="hover:text-white transition">PPID</a></li>
+            <li><a href="#satudata" onclick="openInfoModal('Satu Data')" class="hover:text-white transition">Satu
+                Data Daerah</a></li>
+            <li><a href="#tte" onclick="openInfoModal('TTE')" class="hover:text-white transition">Sertifikat
+                Elektronik</a></li>
+            <li><a href="#csirt" onclick="openInfoModal('CSIRT')" class="hover:text-white transition">CSIRT</a></li>
+            <li><a href="#dokumen" onclick="scrollToSection('dokumen')" class="hover:text-white transition">Bank
+                Dokumen</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-semibold mb-4">Tautan Lembaga</h4>
+          <ul class="space-y-2.5">
+            <li><a href="https://indonesia.go.id" target="_blank" rel="noopener"
+                class="hover:text-white transition inline-flex items-center gap-1">indonesia.go.id <i
+                  class="ti ti-arrow-up-right text-xs"></i></a></li>
+            <li><a href="https://menpan.go.id" target="_blank" rel="noopener"
+                class="hover:text-white transition inline-flex items-center gap-1">Kementerian PANRB <i
+                  class="ti ti-arrow-up-right text-xs"></i></a></li>
+            <li><a href="https://kominfo.go.id" target="_blank" rel="noopener"
+                class="hover:text-white transition inline-flex items-center gap-1">Kementerian Kominfo RI <i
+                  class="ti ti-arrow-up-right text-xs"></i></a></li>
+            <li><a href="https://bssn.go.id" target="_blank" rel="noopener"
+                class="hover:text-white transition inline-flex items-center gap-1">BSSN RI <i
+                  class="ti ti-arrow-up-right text-xs"></i></a></li>
+            <li><a href="https://lapor.go.id" target="_blank" rel="noopener"
+                class="hover:text-white transition inline-flex items-center gap-1">SP4N-LAPOR! Nasional <i
+                  class="ti ti-arrow-up-right text-xs"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-gray-500">
+        <p>&copy; 2026 Dinas Komunikasi, Informatika, Statistik dan Persandian. Hak cipta dilindungi undang-undang.</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span>Mengikuti standar <strong class="text-gray-400">IDDS</strong></span>
+          <a href="#dokumen" class="hover:text-gray-300">Kebijakan Privasi</a>
+          <a href="#dokumen" class="hover:text-gray-300">Peta Situs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Tombol kembali ke atas -->
+  <button id="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#0b4e43] hover:bg-[#073830] text-white grid place-items-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+    style="box-shadow: var(--shadow-md);" title="Kembali ke atas" aria-label="Kembali ke atas">
+    <i class="ti ti-arrow-up text-xl"></i>
+  </button>
+
+
+  <!-- =========================================================
+       MODAL: PENCARIAN (CTRL+K)
+       ========================================================= -->
+  <div id="search-modal" class="modal-backdrop fixed inset-0 z-50 hidden flex items-start justify-center pt-[12vh] px-4"
+    onclick="if (event.target === this) closeSearchModal()" role="dialog" aria-modal="true" aria-label="Pencarian">
+    <div class="modal-panel w-full max-w-xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 border-b bd">
+        <i class="ti ti-search text-xl t-subtle"></i>
+        <input type="text" id="modal-search-input" oninput="performQuickSearch()"
+          placeholder="Cari layanan atau dokumen (SP4N, PPID, Renstra, TTE)…"
+          class="w-full h-14 bg-transparent text-[15px] t-strong placeholder:text-[var(--text-3)] focus:outline-none" />
+        <button onclick="closeSearchModal()"
+          class="text-[11px] font-semibold px-2 py-1 rounded-md border bd t-subtle">ESC</button>
+      </div>
+      <div class="p-2 max-h-[60vh] overflow-y-auto" id="search-results-container">
+        <div class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-[.08em] t-subtle">Pintasan populer</div>
+
+        <a href="#lapor" onclick="closeSearchModal(); openLaporModal()"
+          class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--surface-2)] transition">
+          <div class="icon-box icon-box-lapor w-9 h-9 text-lg"><i class="ti ti-message-report"></i></div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold t-strong">SP4N-LAPOR! — Saluran Pengaduan Masyarakat</div>
+            <div class="text-xs t-subtle">Layanan pengaduan dan aspirasi warga secara online</div>
+          </div>
+        </a>
+        <a href="#ppid" onclick="closeSearchModal(); openInfoModal('PPID')"
+          class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--surface-2)] transition">
+          <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-search"></i></div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold t-strong">PPID Mandiri — Permohonan Informasi Publik</div>
+            <div class="text-xs t-subtle">Akses dokumen publik resmi sesuai regulasi KIP</div>
+          </div>
+        </a>
+        <a href="#dokumen" onclick="closeSearchModal(); scrollToSection('dokumen')"
+          class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--surface-2)] transition">
+          <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-file-invoice"></i></div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold t-strong">RENSTRA, RENJA &amp; LKjIP SAKIP 2026</div>
+            <div class="text-xs t-subtle">Unduh dokumen akuntabilitas dan perencanaan perangkat daerah</div>
+          </div>
+        </a>
+        <a href="#tte" onclick="closeSearchModal(); openInfoModal('TTE')"
+          class="flex items-center gap-3 p-3 rounded-xl hover:bg-[var(--surface-2)] transition">
+          <div class="icon-box w-9 h-9 text-lg"><i class="ti ti-signature"></i></div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold t-strong">Layanan Tanda Tangan Elektronik (TTE) BSrE</div>
+            <div class="text-xs t-subtle">Penerbitan dan sertifikasi tanda tangan digital resmi</div>
+          </div>
+        </a>
+        <div id="search-empty" class="hidden px-3 py-8 text-center text-sm t-subtle">Tidak ada hasil yang cocok.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODAL: FORMULIR SP4N-LAPOR!
+       ========================================================= -->
+  <div id="lapor-modal" class="modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    onclick="if (event.target === this) closeLaporModal()" role="dialog" aria-modal="true"
+    aria-labelledby="lapor-title">
+    <div class="modal-panel w-full max-w-lg max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 p-6 pb-0">
+        <div class="flex items-center gap-3">
+          <div class="icon-box icon-box-lapor"><i class="ti ti-message-report"></i></div>
+          <div>
+            <h3 id="lapor-title" class="font-bold t-strong">Aspirasi &amp; Pengaduan SP4N</h3>
+            <p class="text-xs t-subtle mt-0.5">Laporan diteruskan langsung ke perangkat daerah</p>
+          </div>
+        </div>
+        <button onclick="closeLaporModal()" class="icon-btn t-subtle hover:bg-[var(--surface-2)]"
+          aria-label="Tutup"><i class="ti ti-x text-lg"></i></button>
+      </div>
+
+      <form onsubmit="handleLaporSubmit(event)" class="p-6 space-y-4">
+        <fieldset>
+          <legend class="label">Klasifikasi laporan</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="radio-card"><input type="radio" name="tipe_laporan" value="pengaduan" checked />
+              Pengaduan</label>
+            <label class="radio-card"><input type="radio" name="tipe_laporan" value="aspirasi" /> Aspirasi</label>
+            <label class="radio-card"><input type="radio" name="tipe_laporan" value="permintaan" />
+              Permintaan</label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="label" for="l-judul">Judul laporan</label>
+          <input id="l-judul" type="text" required placeholder="Intisari laporan Anda" class="input" />
+        </div>
+        <div>
+          <label class="label" for="l-isi">Uraian laporan</label>
+          <textarea id="l-isi" required rows="4"
+            placeholder="Ceritakan kronologi, lokasi, dan instansi terkait dengan jelas…" class="input"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="label" for="l-nama">Nama pelapor <span class="t-subtle font-normal">(opsional)</span></label>
+            <input id="l-nama" type="text" placeholder="Boleh dikosongkan" class="input" />
+          </div>
+          <div>
+            <label class="label" for="l-wa">Nomor WhatsApp</label>
+            <input id="l-wa" type="tel" required placeholder="08xxxxxxxxxx" class="input" />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeLaporModal()" class="btn btn-outline">Batal</button>
+          <button type="submit" class="btn btn-lapor"><i class="ti ti-send"></i> Kirim Laporan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODAL: DETAIL INFORMASI / ARTIKEL / FOTO
+       ========================================================= -->
+  <div id="info-modal" class="modal-backdrop fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    onclick="if (event.target === this) closeInfoModal()" role="dialog" aria-modal="true"
+    aria-labelledby="info-modal-title">
+    <div class="modal-panel w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b bd">
+        <h3 id="info-modal-title" class="font-bold t-strong leading-snug">Detail Informasi</h3>
+        <button onclick="closeInfoModal()" class="icon-btn t-subtle hover:bg-[var(--surface-2)] shrink-0"
+          aria-label="Tutup"><i class="ti ti-x text-lg"></i></button>
+      </div>
+      <div class="px-6 py-5 overflow-y-auto text-sm t-muted space-y-3 leading-relaxed" id="info-modal-body"></div>
+      <div class="px-6 py-4 border-t bd flex justify-end surface-2">
+        <button onclick="closeInfoModal()" class="btn btn-primary btn-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = n => String(n).padStart(2, '0');
+
+    /* --- HERO CAROUSEL --- */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-item');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let slideInterval = null;
+    let isPlaying = !reduceMotion;
+
+    function updateSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentSlide = index;
+
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false'));
+
+      const counter = document.getElementById('hero-counter');
+      if (counter) counter.textContent = pad(currentSlide + 1) + ' / ' + pad(slides.length);
+    }
+
+    function nextSlide() { updateSlide(currentSlide + 1); }
+    function prevSlide() { updateSlide(currentSlide - 1); }
+
+    function goToSlide(index) {
+      updateSlide(index);
+      resetSlideTimer();
+    }
+
+    function startSlideTimer() {
+      if (!slideInterval) slideInterval = setInterval(nextSlide, 6000);
+    }
+
+    function stopSlideTimer() {
+      if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    }
+
+    function resetSlideTimer() {
+      if (isPlaying) {
+        stopSlideTimer();
+        startSlideTimer();
+      }
+    }
+
+    function toggleCarouselPlay() {
+      const icon = document.getElementById('icon-carousel-play');
+      const btn = document.getElementById('btn-carousel-play');
+      isPlaying = !isPlaying;
+      if (isPlaying) startSlideTimer(); else stopSlideTimer();
+      icon.className = isPlaying ? 'ti ti-player-pause' : 'ti ti-player-play';
+      btn.setAttribute('aria-label', isPlaying ? 'Jeda slide' : 'Putar slide');
+    }
+
+    if (isPlaying) startSlideTimer();
+    else document.getElementById('icon-carousel-play').className = 'ti ti-player-play';
+
+    const heroEl = document.getElementById('hero-slider');
+    if (heroEl) {
+      heroEl.addEventListener('mouseenter', () => { if (isPlaying) stopSlideTimer(); });
+      heroEl.addEventListener('mouseleave', () => { if (isPlaying) startSlideTimer(); });
+    }
+
+    /* --- MENU MOBILE & AKORDEON --- */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const open = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !open);
+      document.getElementById('menu-icon-hamburger').classList.toggle('hidden', open);
+      document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
+      document.getElementById('btn-mobile-menu').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function toggleMobileAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      const open = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !open);
+      if (icon) icon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    /* --- KEMBALI KE ATAS --- */
+    const btnBackToTop = document.getElementById('btn-back-to-top');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 400;
+      btnBackToTop.classList.toggle('opacity-0', !show);
+      btnBackToTop.classList.toggle('translate-y-4', !show);
+      btnBackToTop.classList.toggle('pointer-events-none', !show);
+    }, { passive: true });
+
+    /* --- MODAL HELPER --- */
+    function showModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      const anyOpen = ['search-modal', 'lapor-modal', 'info-modal']
+        .some(m => !document.getElementById(m).classList.contains('hidden'));
+      if (!anyOpen) document.body.style.overflow = '';
+    }
+
+    /* --- PENCARIAN (CTRL+K) --- */
+    function openSearchModal() {
+      showModal('search-modal');
+      setTimeout(() => document.getElementById('modal-search-input').focus(), 50);
+    }
+
+    function closeSearchModal() { hideModal('search-modal'); }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      }
+      if (e.key === 'Escape') {
+        closeSearchModal();
+        closeLaporModal();
+        closeInfoModal();
+      }
+    });
+
+    function performQuickSearch() {
+      const query = document.getElementById('modal-search-input').value.toLowerCase().trim();
+      const items = document.querySelectorAll('#search-results-container a');
+      let visible = 0;
+      items.forEach(item => {
+        const match = item.textContent.toLowerCase().includes(query);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('search-empty').classList.toggle('hidden', visible > 0);
+    }
+
+    /* --- SLIDER BERITA UTAMA --- */
+    let currentFeaturedSlide = 0;
+    const featuredSlides = document.querySelectorAll('.featured-slide');
+    const featuredDots = document.querySelectorAll('.featured-dot');
+    let featuredSlideTimer = null;
+
+    function updateFeaturedSlide(index) {
+      if (!featuredSlides.length) return;
+      if (index < 0) index = featuredSlides.length - 1;
+      if (index >= featuredSlides.length) index = 0;
+      currentFeaturedSlide = index;
+
+      featuredSlides.forEach((slide, i) => {
+        const active = i === currentFeaturedSlide;
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+        slide.classList.toggle('active', active);
+      });
+      featuredDots.forEach((dot, i) => dot.setAttribute('aria-current', i === currentFeaturedSlide ? 'true' : 'false'));
+    }
+
+    function nextFeaturedSlide() { updateFeaturedSlide(currentFeaturedSlide + 1); }
+    function prevFeaturedSlide() { updateFeaturedSlide(currentFeaturedSlide - 1); }
+
+    function goToFeaturedSlide(index) {
+      updateFeaturedSlide(index);
+      resetFeaturedTimer();
+    }
+
+    function startFeaturedTimer() {
+      if (!reduceMotion && !featuredSlideTimer && featuredSlides.length > 0) {
+        featuredSlideTimer = setInterval(nextFeaturedSlide, 6000);
+      }
+    }
+
+    function stopFeaturedTimer() {
+      if (featuredSlideTimer) {
+        clearInterval(featuredSlideTimer);
+        featuredSlideTimer = null;
+      }
+    }
+
+    function resetFeaturedTimer() {
+      stopFeaturedTimer();
+      startFeaturedTimer();
+    }
+
+    startFeaturedTimer();
+
+    const featuredContainer = document.getElementById('featured-news-slider');
+    if (featuredContainer) {
+      featuredContainer.addEventListener('mouseenter', stopFeaturedTimer);
+      featuredContainer.addEventListener('mouseleave', startFeaturedTimer);
+    }
+
+    /* --- FILTER DOKUMEN --- */
+    function filterDocuments() {
+      const q = document.getElementById('doc-search-input').value.toLowerCase().trim();
+      let visible = 0;
+      document.querySelectorAll('#doc-tbody tr').forEach(row => {
+        const match = row.textContent.toLowerCase().includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('doc-empty').classList.toggle('hidden', visible > 0);
+    }
+
+    /* --- MODAL SP4N-LAPOR --- */
+    function openLaporModal() { showModal('lapor-modal'); }
+    function closeLaporModal() { hideModal('lapor-modal'); }
+
+    function handleLaporSubmit(e) {
+      e.preventDefault();
+      alert('Terima kasih! Laporan Anda telah berhasil diajukan ke sistem SP4N-LAPOR!. Nomor Tiket Pelaporan Anda: LAPOR-' + Math.floor(100000 + Math.random() * 900000) + '. Petugas kami akan memverifikasi dalam waktu 1x24 jam kerja.');
+      e.target.reset();
+      closeLaporModal();
+    }
+
+    /* --- CEK STATUS TIKET --- */
+    function openCekStatusModal() {
+      const kode = prompt('Masukkan Nomor Tiket Layanan atau Kode SP4N Anda:');
+      if (kode) {
+        alert('Status Tiket [' + kode + ']: Sedang Ditindaklanjuti oleh Tim Teknis Bidang Aptika / Persandian (Progress 75%). Estimasi selesai 1 hari kerja.');
+      }
+    }
+
+    /* --- MODAL INFORMASI UMUM --- */
+    function openInfoModal(type) {
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+
+      if (type === 'PPID') {
+        title.textContent = 'Pejabat Pengelola Informasi dan Dokumentasi (PPID)';
+        body.innerHTML = `
+          <p class="t-strong font-semibold">Layanan Permohonan Informasi Publik</p>
+          <p>Masyarakat berhak memperoleh informasi publik sesuai Undang-Undang No. 14 Tahun 2008. PPID Utama siap melayani permohonan informasi secara cepat, tepat waktu, dan dengan biaya ringan/proporsional.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Waktu tanggapan resmi: maksimal 10 hari kerja (dapat diperpanjang 7 hari kerja).</li>
+            <li>Saluran pengajuan: online via portal ini atau langsung ke Meja Layanan PPID di kantor dinas.</li>
+          </ul>`;
+      } else if (type === 'TTE') {
+        title.textContent = 'Fasilitasi Sertifikat Elektronik & TTE BSrE';
+        body.innerHTML = `
+          <p class="t-strong font-semibold">Penerbitan Tanda Tangan Elektronik</p>
+          <p>Dinas bekerja sama dengan Balai Sertifikasi Elektronik (BSrE) Badan Siber dan Sandi Negara (BSSN) dalam penerbitan sertifikat digital bagi seluruh pejabat struktural dan ASN di lingkungan Pemerintah Daerah.</p>
+          <p>TTE memiliki kekuatan hukum yang sah dan setara dengan tanda tangan basah sesuai UU ITE.</p>`;
+      } else if (type === 'CSIRT') {
+        title.textContent = 'Computer Security Incident Response Team (CSIRT)';
+        body.innerHTML = `
+          <p class="t-strong font-semibold">Pusat Tanggap Insiden Keamanan Siber</p>
+          <p>Tim tanggap siber bertugas melakukan mitigasi, investigasi, dan penanggulangan jika terjadi gangguan keamanan pada server dan situs web resmi perangkat daerah (seperti web defacement, ransomware, atau kebocoran data).</p>`;
+      } else if (type === 'SPBE') {
+        title.textContent = 'Sistem Pemerintahan Berbasis Elektronik (SPBE)';
+        body.innerHTML = `
+          <p class="t-strong font-semibold">Arsitektur SPBE Pemerintah Daerah</p>
+          <p>Penerapan SPBE bertujuan mewujudkan tata kelola pemerintahan yang terpadu dan menyeluruh untuk menghasilkan pelayanan publik yang berkualitas dan terpercaya.</p>`;
+      } else {
+        title.textContent = 'Informasi Layanan ' + type;
+        body.innerHTML = `<p>Layanan ${type} diselenggarakan oleh Dinas Komunikasi, Informatika, Statistik dan Persandian Pemerintah Daerah secara resmi, transparan, dan akuntabel.</p>`;
+      }
+
+      showModal('info-modal');
+    }
+
+    function closeInfoModal() { hideModal('info-modal'); }
+
+    /* --- DETAIL ARTIKEL --- */
+    function readArticle(title) {
+      document.getElementById('info-modal-title').textContent = title;
+
+      let badgeHtml = '<span class="chip">Kabar Resmi Perangkat Daerah</span>';
+      let content = '<p>Kegiatan ini merupakan langkah strategis Perangkat Daerah dalam rangka mempercepat pencapaian target kinerja daerah tahun 2026.</p>';
+
+      if (title.includes('TTE')) {
+        badgeHtml = '<span class="chip chip-blue">Siaran Pers Resmi</span>';
+        content = '<p>Penerapan Tanda Tangan Elektronik (TTE) tersertifikasi Balai Sertifikasi Elektronik (BSrE) BSSN kini telah diterapkan di seluruh unit kerja OPD guna mempercepat birokrasi tanpa kertas dan menjamin keabsahan dokumen kedinasan.</p>';
+      } else if (title.includes('Hosting') || title.includes('Subdomain')) {
+        badgeHtml = '<span class="chip chip-amber">Pengumuman Kedinasan</span>';
+        content = '<p>Dinas menyediakan fasilitas server cloud, subdomain resmi .go.id, dan keamanan jaringan internet secara gratis (Rp 0) bagi seluruh perangkat daerah dan unit layanan kecamatan.</p>';
+      } else if (title.includes('Informasi Publik')) {
+        badgeHtml = '<span class="chip chip-amber">Pengumuman PPID</span>';
+        content = '<p>Daftar Informasi Publik (DIP) tahun 2026 telah ditetapkan dan dapat diakses terbuka oleh masyarakat melalui meja layanan PPID atau portal permohonan informasi online.</p>';
+      }
+
+      document.getElementById('info-modal-body').innerHTML = `
+        <div class="space-y-3">
+          ${badgeHtml}
+          <p class="text-xs t-subtle">Redaksi Berita Kominfo · 10 November 2026</p>
+          ${content}
+          <p>Kepala Dinas menegaskan bahwa sinergi antar-bidang dan keterbukaan informasi menjadi kunci utama birokrasi yang adaptif dan melayani kebutuhan masyarakat secara optimal.</p>
+        </div>`;
+      showModal('info-modal');
+    }
+
+    /* --- DETAIL FOTO GALERI --- */
+    function viewPhoto(caption, url) {
+      document.getElementById('info-modal-title').textContent = caption;
+      document.getElementById('info-modal-body').innerHTML = `
+        <div class="space-y-3">
+          <img src="${url}" alt="${caption}" class="w-full aspect-[4/3] object-cover rounded-xl" />
+          <p class="text-xs t-subtle">Dokumentasi resmi Humas Dinas Komunikasi, Informatika, Statistik dan Persandian.</p>
+        </div>`;
+      showModal('info-modal');
+    }
+
+    /* --- UNDUH (SIMULASI) --- */
+    function downloadDoc(fileName) {
+      alert('Mengunduh dokumen resmi: ' + fileName + '\nDokumen bertanda tangan elektronik tersertifikasi BSrE.');
+    }
+
+    /* --- FORM KONTAK --- */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      alert('Terima kasih! Pesan dan permohonan konsultasi Anda telah diterima oleh petugas helpdesk Dinas. Kami akan menghubungi Anda via WhatsApp/Email.');
+      e.target.reset();
+    }
+
+    /* --- TAB PROFIL OPD --- */
+    function switchProfilTab(tabName) {
+      ['visi-misi', 'tupoksi', 'struktur', 'sejarah'].forEach(t => {
+        const btn = document.getElementById('btn-tab-' + t);
+        const pane = document.getElementById('tab-content-' + t);
+        const active = t === tabName;
+        if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (pane) pane.classList.toggle('hidden', !active);
+      });
+    }
+
+    /* --- SURVEI IKM --- */
+    function submitIKM(nilai) {
+      const group = document.getElementById('ikm-rating-group');
+      if (!group) return;
+      group.innerHTML = `
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold" style="background: var(--brand-50); color: var(--brand-ink);">
+          <i class="ti ti-circle-check text-lg"></i>
+          <span>Terima kasih atas penilaian Anda (“${nilai}”).</span>
+        </div>`;
+    }
+
+    /* --- JUDUL SITUS: SATU BARIS, FONT MENGECIL OTOMATIS --- */
+    function fitSiteTitle() {
+      const el = document.getElementById('site-title');
+      if (!el) return;
+      const max = window.innerWidth >= 1024 ? 18 : window.innerWidth >= 640 ? 15 : 13;
+      const min = 10;
+      let size = max;
+      el.style.fontSize = size + 'px';
+      while (el.scrollWidth > el.clientWidth && size > min) {
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+      }
+      el.title = el.textContent.trim();
+    }
+
+    fitSiteTitle();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSiteTitle);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(fitSiteTitle).observe(document.getElementById('site-title').parentElement);
+    } else {
+      window.addEventListener('resize', fitSiteTitle);
+    }
+
+    /* --- SCROLL HALUS --- */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  </script>
+</body>
+
+</html>

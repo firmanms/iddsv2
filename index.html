@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-brand="panrb" class="scroll-smooth">
+<html lang="id" data-brand="custom" class="scroll-smooth">
 
 <head>
   <meta charset="utf-8" />
@@ -25,11 +25,28 @@
 
   <style>
     :root {
-      --idds-primary: #b42b2d;
-      --idds-primary-hover: #962224;
-      --idds-primary-light: #fef2f2;
+      --idds-primary: #0b4e43;
+      --idds-primary-hover: #073830;
+      --idds-primary-light: #f0fdf9;
       --idds-navy: #0f172a;
-      --idds-blue: #0050ae;
+      --idds-blue: #0284c7;
+      --idds-teal: #0b4e43;
+    }
+
+    /* IDDS Component Color Overrides for Neutral White & Teal Theme */
+    .ina-button--primary {
+      background-color: #0b4e43 !important;
+      border-color: #0b4e43 !important;
+      color: #ffffff !important;
+    }
+    .ina-button--primary:hover {
+      background-color: #073830 !important;
+      border-color: #073830 !important;
+    }
+    .ina-badge--primary {
+      background-color: #ecfdf5 !important;
+      color: #065f46 !important;
+      border: 1px solid #a7f3d0 !important;
     }
 
     body {
@@ -195,7 +212,7 @@
 
         <!-- Bantuan & Portal Admin Sample -->
         <a href="dashboard-sample.html"
-          class="flex items-center gap-1 text-red-400 hover:text-red-300 font-medium ml-1 transition"
+          class="flex items-center gap-1 text-teal-400 hover:text-teal-300 font-medium ml-1 transition"
           title="Buka Dashboard Admin IDDS">
           <i class="ti ti-layout-dashboard text-sm"></i>
           <span>Area Admin</span>
@@ -215,7 +232,7 @@
           class="flex items-center gap-2.5 sm:gap-3.5 group text-left min-w-0 flex-1 max-w-2xl sm:max-w-3xl">
           <!-- Lambang Garuda / Daerah SVG Elegan -->
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 lg:w-13 lg:h-13 bg-[#b42b2d] rounded-xl flex items-center justify-center text-white shadow-md shadow-red-900/20 shrink-0 group-hover:scale-105 transition-transform duration-300">
+            class="w-10 h-10 sm:w-12 sm:h-12 lg:w-13 lg:h-13 bg-[#0b4e43] rounded-xl flex items-center justify-center text-white shadow-md shadow-red-900/20 shrink-0 group-hover:scale-105 transition-transform duration-300">
             <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2l7 4v6c0 5.25 -3.5 9.74 -7 10c-3.5 -0.26 -7 -4.75 -7 -10v-6l7 -4z" />
@@ -225,7 +242,7 @@
             </svg>
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-[10px] sm:text-[11px] font-bold tracking-wider text-red-700 uppercase truncate">
+            <div class="text-[10px] sm:text-[11px] font-bold tracking-wider text-[#0b4e43] uppercase truncate">
               Pemerintah Provinsi / Kabupaten
             </div>
             <!-- Judul nama OPD: Fluid typography, line-clamp responsif agar tidak merusak layout jika sangat panjang -->
@@ -277,7 +294,7 @@
           <!-- MENU 1: BERANDA -->
           <li class="nav-item relative">
             <a href="#"
-              class="flex items-center px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-red-50/50 text-[#b42b2d] font-semibold transition">
+              class="flex items-center px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-teal-50/70 text-[#0b4e43] font-semibold transition">
               <span>Beranda</span>
             </a>
           </li>
@@ -285,7 +302,7 @@
           <!-- MENU 2: PROFIL OPD (2 LEVEL) -->
           <li class="nav-item relative">
             <button
-              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition focus:outline-hidden">
+              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition focus:outline-hidden">
               <span>Profil OPD</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -295,23 +312,23 @@
             <div class="nav-dropdown absolute left-0 top-full pt-1 w-56 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-gray-200 p-2 text-sm text-gray-700">
                 <a href="#profil" onclick="switchProfilTab('visi-misi'); scrollToSection('profil')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Visi & Misi
                 </a>
                 <a href="#profil" onclick="switchProfilTab('tupoksi'); scrollToSection('profil')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Tugas Pokok & Fungsi
                 </a>
                 <a href="#sambutan" onclick="scrollToSection('sambutan')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Profil Kepala Dinas
                 </a>
                 <a href="#profil" onclick="switchProfilTab('struktur'); scrollToSection('profil')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Struktur Organisasi
                 </a>
                 <a href="#profil" onclick="switchProfilTab('sejarah'); scrollToSection('profil')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Dasar Hukum & Sejarah
                 </a>
               </div>
@@ -321,7 +338,7 @@
           <!-- MENU 3: LAYANAN PUBLIK (2 LEVEL) -->
           <li class="nav-item relative">
             <button
-              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition focus:outline-hidden">
+              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition focus:outline-hidden">
               <span>Layanan Publik</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -331,31 +348,31 @@
             <div class="nav-dropdown absolute left-0 top-full pt-1 w-64 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-gray-200 p-2 text-sm text-gray-700">
                 <a href="#lapor" onclick="openLaporModal()"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   SP4N-LAPOR!
                 </a>
                 <a href="#ppid" onclick="openInfoModal('PPID')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   PPID Mandiri
                 </a>
                 <a href="#satudata" onclick="openInfoModal('Satu Data')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Portal Satu Data Daerah
                 </a>
                 <a href="#tte" onclick="openInfoModal('TTE')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Sertifikasi Elektronik (TTE)
                 </a>
                 <a href="#hosting" onclick="openInfoModal('Domain & Hosting')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Subdomain & Hosting OPD
                 </a>
                 <a href="#csirt" onclick="openInfoModal('CSIRT')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Tanggap Insiden Siber (CSIRT)
                 </a>
                 <a href="#dokumen" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Standar Pelayanan (SOP)
                 </a>
               </div>
@@ -365,7 +382,7 @@
           <!-- MENU 4: INFORMASI & PUBLIKASI (2 LEVEL) -->
           <li class="nav-item relative">
             <button
-              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition focus:outline-hidden">
+              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition focus:outline-hidden">
               <span>Informasi & Publikasi</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -375,19 +392,19 @@
             <div class="nav-dropdown absolute left-0 top-full pt-1 w-56 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-gray-200 p-2 text-sm text-gray-700">
                 <a href="#berita" onclick="scrollToSection('berita')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Berita Daerah
                 </a>
                 <a href="#pengumuman" onclick="scrollToSection('berita')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Pengumuman Resmi
                 </a>
                 <a href="#agenda" onclick="scrollToSection('agenda')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Agenda Pimpinan & OPD
                 </a>
                 <a href="#galeri" onclick="scrollToSection('galeri')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Galeri Foto & Video
                 </a>
               </div>
@@ -397,7 +414,7 @@
           <!-- MENU 5: AKUNTABILITAS & KINERJA (2 LEVEL) -->
           <li class="nav-item relative">
             <button
-              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition focus:outline-hidden">
+              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition focus:outline-hidden">
               <span>Akuntabilitas</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -407,19 +424,19 @@
             <div class="nav-dropdown absolute left-0 top-full pt-1 w-64 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-gray-200 p-2 text-sm text-gray-700">
                 <a href="#renstra" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Rencana Strategis (Renstra)
                 </a>
                 <a href="#renja" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Rencana Kerja (Renja)
                 </a>
                 <a href="#sakip" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Laporan Kinerja (LKjIP / SAKIP)
                 </a>
                 <a href="#anggaran" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   DPA & Transparansi Anggaran
                 </a>
               </div>
@@ -429,7 +446,7 @@
           <!-- MENU 6: REGULASI & PRODUK HUKUM (2 LEVEL) -->
           <li class="nav-item relative">
             <button
-              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition focus:outline-hidden">
+              class="flex items-center gap-1.5 px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition focus:outline-hidden">
               <span>Regulasi</span>
               <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-gray-400"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -439,19 +456,19 @@
             <div class="nav-dropdown absolute left-0 top-full pt-1 w-56 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-gray-200 p-2 text-sm text-gray-700">
                 <a href="#perda" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Peraturan Daerah (Perda)
                 </a>
                 <a href="#perbup" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Peraturan Kepala Daerah
                 </a>
                 <a href="#sk" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Surat Keputusan (SK)
                 </a>
                 <a href="#edaran" onclick="scrollToSection('dokumen')"
-                  class="block px-3 py-2 rounded-lg hover:bg-red-50 hover:text-[#b42b2d] transition">
+                  class="block px-3 py-2 rounded-lg hover:bg-teal-50/70 hover:text-[#0b4e43] transition">
                   Surat Edaran Resmi
                 </a>
               </div>
@@ -461,7 +478,7 @@
           <!-- MENU 7: KONTAK -->
           <li class="nav-item relative">
             <a href="#kontak" onclick="scrollToSection('kontak')"
-              class="flex items-center px-3 py-2.5 rounded-md hover:text-[#b42b2d] hover:bg-gray-100 transition">
+              class="flex items-center px-3 py-2.5 rounded-md hover:text-[#0b4e43] hover:bg-gray-100 transition">
               <span>Kontak Kami</span>
             </a>
           </li>
@@ -474,7 +491,7 @@
     <div id="mobile-menu" class="lg:hidden hidden border-t border-gray-200 bg-white max-h-[85vh] overflow-y-auto">
       <div class="p-4 space-y-2 text-sm font-medium">
 
-        <a href="#" class="block px-3 py-2.5 rounded-lg bg-red-50 text-[#b42b2d] font-bold">
+        <a href="#" class="block px-3 py-2.5 rounded-lg bg-teal-50/60 text-[#0b4e43] font-bold">
           Beranda
         </a>
 
@@ -490,15 +507,15 @@
           </button>
           <div id="acc-profil" class="hidden pl-4 pr-2 py-1 space-y-1 text-gray-600 bg-gray-50 rounded-lg mt-1">
             <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('visi-misi'); scrollToSection('profil')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Visi & Misi</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Visi & Misi</a>
             <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('tupoksi'); scrollToSection('profil')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Tugas Pokok & Fungsi</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Tugas Pokok & Fungsi</a>
             <a href="#sambutan" onclick="toggleMobileMenu(); scrollToSection('sambutan')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Profil Kepala Dinas</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Profil Kepala Dinas</a>
             <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('struktur'); scrollToSection('profil')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Struktur Organisasi</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Struktur Organisasi</a>
             <a href="#profil" onclick="toggleMobileMenu(); switchProfilTab('sejarah'); scrollToSection('profil')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Dasar Hukum & Sejarah</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Dasar Hukum & Sejarah</a>
           </div>
         </div>
 
@@ -514,19 +531,19 @@
           </button>
           <div id="acc-layanan" class="hidden pl-4 pr-2 py-1 space-y-1 text-gray-600 bg-gray-50 rounded-lg mt-1">
             <a href="#lapor" onclick="toggleMobileMenu(); openLaporModal()"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">SP4N-LAPOR!</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">SP4N-LAPOR!</a>
             <a href="#ppid" onclick="toggleMobileMenu(); openInfoModal('PPID')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">PPID Mandiri</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">PPID Mandiri</a>
             <a href="#satudata" onclick="toggleMobileMenu(); openInfoModal('Satu Data')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Portal Satu Data Daerah</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Portal Satu Data Daerah</a>
             <a href="#tte" onclick="toggleMobileMenu(); openInfoModal('TTE')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Sertifikasi Elektronik (TTE)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Sertifikasi Elektronik (TTE)</a>
             <a href="#hosting" onclick="toggleMobileMenu(); openInfoModal('Domain & Hosting')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Subdomain & Hosting OPD</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Subdomain & Hosting OPD</a>
             <a href="#csirt" onclick="toggleMobileMenu(); openInfoModal('CSIRT')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Tanggap Insiden Siber (CSIRT)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Tanggap Insiden Siber (CSIRT)</a>
             <a href="#dokumen" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Standar Pelayanan (SOP)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Standar Pelayanan (SOP)</a>
           </div>
         </div>
 
@@ -542,13 +559,13 @@
           </button>
           <div id="acc-info" class="hidden pl-4 pr-2 py-1 space-y-1 text-gray-600 bg-gray-50 rounded-lg mt-1">
             <a href="#berita" onclick="toggleMobileMenu(); scrollToSection('berita')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Berita Daerah</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Berita Daerah</a>
             <a href="#pengumuman" onclick="toggleMobileMenu(); scrollToSection('berita')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Pengumuman Resmi</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Pengumuman Resmi</a>
             <a href="#agenda" onclick="toggleMobileMenu(); scrollToSection('agenda')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Agenda Pimpinan & OPD</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Agenda Pimpinan & OPD</a>
             <a href="#galeri" onclick="toggleMobileMenu(); scrollToSection('galeri')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Galeri Foto & Video</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Galeri Foto & Video</a>
           </div>
         </div>
 
@@ -564,13 +581,13 @@
           </button>
           <div id="acc-akuntabilitas" class="hidden pl-4 pr-2 py-1 space-y-1 text-gray-600 bg-gray-50 rounded-lg mt-1">
             <a href="#renstra" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Rencana Strategis (Renstra)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Rencana Strategis (Renstra)</a>
             <a href="#renja" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Rencana Kerja (Renja)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Rencana Kerja (Renja)</a>
             <a href="#sakip" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Laporan Kinerja (LKjIP / SAKIP)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Laporan Kinerja (LKjIP / SAKIP)</a>
             <a href="#anggaran" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">DPA & Transparansi Anggaran</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">DPA & Transparansi Anggaran</a>
           </div>
         </div>
 
@@ -586,13 +603,13 @@
           </button>
           <div id="acc-regulasi" class="hidden pl-4 pr-2 py-1 space-y-1 text-gray-600 bg-gray-50 rounded-lg mt-1">
             <a href="#perda" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Peraturan Daerah (Perda)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Peraturan Daerah (Perda)</a>
             <a href="#perbup" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Peraturan Kepala Daerah</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Peraturan Kepala Daerah</a>
             <a href="#sk" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Surat Keputusan (SK)</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Surat Keputusan (SK)</a>
             <a href="#edaran" onclick="toggleMobileMenu(); scrollToSection('dokumen')"
-              class="block py-1.5 px-2 hover:text-[#b42b2d]">Surat Edaran Resmi</a>
+              class="block py-1.5 px-2 hover:text-[#0b4e43]">Surat Edaran Resmi</a>
           </div>
         </div>
 
@@ -613,10 +630,10 @@
   </header>
 
   <!-- INFO TICKER / PENGUMUMAN BERJALAN RESMI -->
-  <div class="bg-red-50/80 border-b border-red-100 text-xs text-red-950 py-2 px-4 shadow-xs">
+  <div class="bg-teal-50/60/80 border-b border-teal-100 text-xs text-red-950 py-2 px-4 shadow-xs">
     <div class="max-w-7xl mx-auto flex items-center gap-3">
       <span
-        class="inline-flex items-center px-2 py-0.5 rounded bg-[#b42b2d] text-white font-bold text-[10px] uppercase tracking-wider shrink-0">
+        class="inline-flex items-center px-2 py-0.5 rounded bg-[#0b4e43] text-white font-bold text-[10px] uppercase tracking-wider shrink-0">
         Pengumuman
       </span>
       <div class="truncate flex-1 text-gray-700">
@@ -625,7 +642,7 @@
         dapat diakses online 24 jam.
       </div>
       <a href="#dokumen" onclick="scrollToSection('dokumen')"
-        class="text-[#b42b2d] font-bold hover:underline shrink-0 hidden md:inline">
+        class="text-[#0b4e43] font-bold hover:underline shrink-0 hidden md:inline">
         Lihat Dokumen SOP &rarr;
       </a>
     </div>
@@ -729,7 +746,7 @@
     <!-- Carousel Indicators & Play/Pause Control -->
     <div
       class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-      <button onclick="goToSlide(0)" class="carousel-dot w-8 h-2 rounded-full bg-red-600 transition-all duration-300"
+      <button onclick="goToSlide(0)" class="carousel-dot w-8 h-2 rounded-full bg-[#0b4e43] transition-all duration-300"
         aria-label="Go to slide 1"></button>
       <button onclick="goToSlide(1)"
         class="carousel-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all duration-300"
@@ -756,12 +773,12 @@
 
       <!-- Kartu 1: SP4N-LAPOR -->
       <a href="#lapor" onclick="openLaporModal()"
-        class="group bg-white rounded-xl p-4 shadow-md hover:shadow-xl border border-gray-100 hover:border-red-200 transition-all duration-300 flex flex-col items-center text-center">
+        class="group bg-white rounded-xl p-4 shadow-md hover:shadow-xl border border-gray-100 hover:border-teal-200 transition-all duration-300 flex flex-col items-center text-center">
         <div
-          class="w-12 h-12 rounded-xl bg-red-50 text-[#b42b2d] flex items-center justify-center text-2xl mb-2.5 group-hover:scale-110 transition-transform">
+          class="w-12 h-12 rounded-xl bg-teal-50/60 text-[#0b4e43] flex items-center justify-center text-2xl mb-2.5 group-hover:scale-110 transition-transform">
           <i class="ti ti-message-report"></i>
         </div>
-        <span class="text-xs font-bold text-gray-900 group-hover:text-[#b42b2d] leading-snug">SP4N-LAPOR!</span>
+        <span class="text-xs font-bold text-gray-900 group-hover:text-[#0b4e43] leading-snug">SP4N-LAPOR!</span>
         <span class="text-[11px] text-gray-500 mt-1">Aspirasi & Pengaduan</span>
       </a>
 
@@ -831,7 +848,7 @@
       <!-- Section Header with Tabs & Slide Navigation -->
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Pusat Informasi Terkini</div>
+          <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Pusat Informasi Terkini</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Kabar Perangkat Daerah & Agenda
             Resmi</h2>
           <p class="text-sm text-gray-500 mt-1">Publikasi siaran pers, pengumuman kedinasan, serta jadwal agenda
@@ -871,7 +888,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/60 to-transparent"></div>
                 <div class="absolute top-4 left-4 z-20">
                   <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider text-white bg-[#b42b2d] shadow-lg border border-white/20">
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider text-white bg-[#0b4e43] shadow-lg border border-white/20">
                     <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                     Berita Utama Daerah
                   </span>
@@ -989,7 +1006,7 @@
             <div
               class="absolute top-4 right-4 z-30 flex items-center gap-1.5 bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/10">
               <button onclick="goToFeaturedSlide(0)"
-                class="featured-dot w-5 h-1.5 rounded-full bg-[#b42b2d] transition-all" aria-label="Slide 1"></button>
+                class="featured-dot w-5 h-1.5 rounded-full bg-[#0b4e43] transition-all" aria-label="Slide 1"></button>
               <button onclick="goToFeaturedSlide(1)"
                 class="featured-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all"
                 aria-label="Slide 2"></button>
@@ -1002,7 +1019,7 @@
           <!-- SUB-TITLE UNTUK GRID POSTINGAN TERBARU DI BAWAHNYA -->
           <div class="flex items-center justify-between pt-2">
             <h3 class="text-sm sm:text-base font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#b42b2d]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0b4e43]"></span>
               Daftar Postingan & Berita Terkini
             </h3>
             <span class="text-xs text-gray-500 font-medium">Menampilkan 4 postingan pilihan</span>
@@ -1024,7 +1041,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute top-3 left-3 z-20">
                   <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider text-white shadow-md border border-white/30 bg-[#b42b2d]">
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider text-white shadow-md border border-white/30 bg-[#0b4e43]">
                     <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
                     Berita Daerah
                   </span>
@@ -1039,11 +1056,11 @@
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="text-[11px] font-extrabold text-[#b42b2d] uppercase tracking-wider mb-1.5">
+                  <div class="text-[11px] font-extrabold text-[#0b4e43] uppercase tracking-wider mb-1.5">
                     Kategori: Berita Daerah
                   </div>
                   <h4
-                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#b42b2d] cursor-pointer mb-2"
+                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#0b4e43] cursor-pointer mb-2"
                     onclick="readArticle('Evaluasi SPBE')">
                     Dinas Gelar Rapat Koordinasi Akselerasi Kematangan SPBE Bersama Seluruh OPD
                   </h4>
@@ -1055,7 +1072,7 @@
                 <div class="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between">
                   <span class="text-[11px] font-medium text-gray-400">Bidang Aptika</span>
                   <button onclick="readArticle('Evaluasi SPBE')"
-                    class="text-xs font-bold text-[#b42b2d] hover:underline flex items-center gap-1">
+                    class="text-xs font-bold text-[#0b4e43] hover:underline flex items-center gap-1">
                     Baca Detail <i class="ti ti-arrow-right"></i>
                   </button>
                 </div>
@@ -1094,7 +1111,7 @@
                     Kategori: Siaran Pers
                   </div>
                   <h4
-                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#b42b2d] cursor-pointer mb-2"
+                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#0b4e43] cursor-pointer mb-2"
                     onclick="readArticle('Literasi Digital')">
                     Perkuat Ketahanan Siber, Diskominfosandi Latih Ratusan Pengelola Website Desa
                   </h4>
@@ -1106,7 +1123,7 @@
                 <div class="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between">
                   <span class="text-[11px] font-medium text-gray-400">Bidang Persandian</span>
                   <button onclick="readArticle('Literasi Digital')"
-                    class="text-xs font-bold text-[#b42b2d] hover:underline flex items-center gap-1">
+                    class="text-xs font-bold text-[#0b4e43] hover:underline flex items-center gap-1">
                     Baca Detail <i class="ti ti-arrow-right"></i>
                   </button>
                 </div>
@@ -1145,7 +1162,7 @@
                     Kategori: Pengumuman Resmi
                   </div>
                   <h4
-                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#b42b2d] cursor-pointer mb-2"
+                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#0b4e43] cursor-pointer mb-2"
                     onclick="readArticle('Daftar Informasi Publik')">
                     Pengumuman Daftar Informasi Publik (DIP) Serta Informasi Yang Dikecualikan 2026
                   </h4>
@@ -1156,7 +1173,7 @@
                 <div class="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between">
                   <span class="text-[11px] font-medium text-gray-400">PPID Utama</span>
                   <button onclick="readArticle('Daftar Informasi Publik')"
-                    class="text-xs font-bold text-[#b42b2d] hover:underline flex items-center gap-1">
+                    class="text-xs font-bold text-[#0b4e43] hover:underline flex items-center gap-1">
                     Baca Detail <i class="ti ti-arrow-right"></i>
                   </button>
                 </div>
@@ -1176,7 +1193,7 @@
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute top-3 left-3 z-20">
                   <span
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider text-white shadow-md border border-white/30 bg-[#b42b2d]">
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-black uppercase tracking-wider text-white shadow-md border border-white/30 bg-[#0b4e43]">
                     <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
                     Berita Daerah
                   </span>
@@ -1191,11 +1208,11 @@
               </div>
               <div class="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="text-[11px] font-extrabold text-[#b42b2d] uppercase tracking-wider mb-1.5">
+                  <div class="text-[11px] font-extrabold text-[#0b4e43] uppercase tracking-wider mb-1.5">
                     Kategori: Berita Daerah
                   </div>
                   <h4
-                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#b42b2d] cursor-pointer mb-2"
+                    class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 hover:text-[#0b4e43] cursor-pointer mb-2"
                     onclick="readArticle('Satu Data')">
                     Dinas Kominfo Selenggarakan Forum Satu Data Daerah Guna Penguatan Data Pembangunan
                   </h4>
@@ -1206,7 +1223,7 @@
                 <div class="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between">
                   <span class="text-[11px] font-medium text-gray-400">Bidang Statistik</span>
                   <button onclick="readArticle('Satu Data')"
-                    class="text-xs font-bold text-[#b42b2d] hover:underline flex items-center gap-1">
+                    class="text-xs font-bold text-[#0b4e43] hover:underline flex items-center gap-1">
                     Baca Detail <i class="ti ti-arrow-right"></i>
                   </button>
                 </div>
@@ -1224,7 +1241,7 @@
           <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
               <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-red-100 text-[#b42b2d] flex items-center justify-center">
+                <div class="w-8 h-8 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center">
                   <i class="ti ti-calendar-stats text-lg"></i>
                 </div>
                 <h3 class="font-bold text-gray-900 text-base">Agenda Kegiatan</h3>
@@ -1237,7 +1254,7 @@
 
               <div
                 class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-50 transition border border-transparent hover:border-gray-200">
-                <div class="bg-red-50 text-[#b42b2d] rounded-lg p-2 text-center min-w-[50px] shrink-0">
+                <div class="bg-teal-50/60 text-[#0b4e43] rounded-lg p-2 text-center min-w-[50px] shrink-0">
                   <div class="text-[10px] uppercase font-bold text-gray-500">Nov</div>
                   <div class="text-lg font-extrabold leading-none">11</div>
                 </div>
@@ -1280,7 +1297,7 @@
             </div>
 
             <button onclick="openInfoModal('Agenda Lengkap')"
-              class="w-full mt-4 py-2 text-center text-xs font-bold text-[#b42b2d] hover:bg-red-50 rounded-lg transition border border-red-200">
+              class="w-full mt-4 py-2 text-center text-xs font-bold text-[#0b4e43] hover:bg-teal-50/70 rounded-lg transition border border-teal-200">
               Lihat Kalender Agenda Lengkap
             </button>
           </div>
@@ -1303,7 +1320,7 @@
           <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm overflow-hidden">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#b42b2d]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0b4e43]"></span>
                 <span class="text-xs font-bold text-gray-900 tracking-tight">GPR Kominfo RI</span>
               </div>
               <span class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Sindikasi Nasional</span>
@@ -1330,7 +1347,7 @@
         <!-- Foto Pimpinan dengan Frame Resmi -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative max-w-sm">
-            <div class="absolute -inset-2 bg-gradient-to-r from-red-600 to-amber-500 rounded-2xl blur-lg opacity-20">
+            <div class="absolute -inset-2 bg-gradient-to-r from-teal-600 to-sky-500 rounded-2xl blur-lg opacity-20">
             </div>
             <div class="relative bg-white p-3 rounded-2xl shadow-xl border border-gray-200">
               <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
@@ -1338,7 +1355,7 @@
                 class="w-full h-80 sm:h-96 object-cover object-top rounded-xl" />
               <div class="p-4 text-center">
                 <div
-                  class="inline-block px-3 py-1 bg-red-100 text-[#b42b2d] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
+                  class="inline-block px-3 py-1 bg-red-100 text-[#0b4e43] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
                   Kepala Perangkat Daerah
                 </div>
                 <h3 class="font-bold text-gray-900 text-lg">Dr. H. Ahmad Fauzi, S.Kom., M.T.</h3>
@@ -1353,7 +1370,7 @@
         <!-- Teks Sambutan & Komitmen Integritas -->
         <div class="lg:col-span-7 space-y-5">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-[#b42b2d] text-xs font-semibold">
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50/60 text-[#0b4e43] text-xs font-semibold">
             <i class="ti ti-quote"></i> Sambutan Kepala Dinas
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight leading-snug">
@@ -1405,7 +1422,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Mengenal Instansi</div>
+        <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Mengenal Instansi</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Profil Perangkat Daerah</h2>
         <p class="text-sm text-gray-500 mt-1">Komitmen, landasan kerja, serta tata kelola organisasi Dinas dalam
           melayani masyarakat dan pemerintah daerah.</p>
@@ -1414,7 +1431,7 @@
       <!-- Tab Navigasi Profil (Tanpa Icon) -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-8" id="profil-tabs">
         <button onclick="switchProfilTab('visi-misi')" id="btn-tab-visi-misi"
-          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#b42b2d] text-white shadow-sm">
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#0b4e43] text-white shadow-sm">
           Visi & Misi
         </button>
         <button onclick="switchProfilTab('tupoksi')" id="btn-tab-tupoksi"
@@ -1435,7 +1452,7 @@
       <div id="tab-content-visi-misi"
         class="profil-tab-pane bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div class="bg-red-50/50 rounded-xl p-6 border border-red-100">
+          <div class="bg-teal-50/60/50 rounded-xl p-6 border border-teal-100">
             <span class="ina-badge ina-badge--primary ina-badge--sm mb-3">Visi Jangka Menengah Daerah</span>
             <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 leading-snug">
               "Terwujudnya Pemerintahan Digital yang Terpadu, Transparan, dan Pelayanan Publik yang Prima Berdaya Saing"
@@ -1450,25 +1467,25 @@
             <ul class="space-y-3 text-xs sm:text-sm text-gray-600">
               <li class="flex items-start gap-3">
                 <span
-                  class="w-6 h-6 rounded-full bg-red-100 text-[#b42b2d] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  class="w-6 h-6 rounded-full bg-red-100 text-[#0b4e43] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
                 <span>Mewujudkan infrastruktur jaringan intra-pemerintah daerah yang andal, aman, dan menjangkau hingga
                   pelosok desa.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span
-                  class="w-6 h-6 rounded-full bg-red-100 text-[#b42b2d] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  class="w-6 h-6 rounded-full bg-red-100 text-[#0b4e43] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
                 <span>Mengakselerasi keterpaduan layanan Sistem Pemerintahan Berbasis Elektronik (SPBE) antar-perangkat
                   daerah.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span
-                  class="w-6 h-6 rounded-full bg-red-100 text-[#b42b2d] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  class="w-6 h-6 rounded-full bg-red-100 text-[#0b4e43] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <span>Meningkatkan keterbukaan informasi publik dan pengelolaan komunikasi publik yang edukatif dan
                   solutif.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span
-                  class="w-6 h-6 rounded-full bg-red-100 text-[#b42b2d] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  class="w-6 h-6 rounded-full bg-red-100 text-[#0b4e43] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
                 <span>Mengoptimalkan tata kelola Satu Data Statistik Sektoral dan ketahanan keamanan siber daerah
                   (CSIRT).</span>
               </li>
@@ -1529,35 +1546,35 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
 
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-200 transition">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-teal-200 transition">
               <span class="ina-badge ina-badge--primary ina-badge--sm mb-2">Unsur Pimpinan</span>
               <div class="font-bold text-sm text-gray-900">Sekretariat Dinas</div>
               <p class="text-gray-500 mt-1 text-[11px]">Subbagian Umum, Kepegawaian, Perencanaan Program, dan
                 Pengelolaan Keuangan.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-200 transition">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-teal-200 transition">
               <span class="ina-badge ina-badge--secondary ina-badge--sm mb-2">Bidang I</span>
               <div class="font-bold text-sm text-gray-900">Bidang Informasi & Komunikasi Publik</div>
               <p class="text-gray-500 mt-1 text-[11px]">Pengelolaan opini publik, kemitraan media, PPID, dan konten
                 saluran publik.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-200 transition">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-teal-200 transition">
               <span class="ina-badge ina-badge--secondary ina-badge--sm mb-2">Bidang II</span>
               <div class="font-bold text-sm text-gray-900">Bidang Aplikasi Informatika (Aptika)</div>
               <p class="text-gray-500 mt-1 text-[11px]">Pengembangan aplikasi SPBE, integrasi sistem, hosting, dan data
                 center.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-200 transition">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-teal-200 transition">
               <span class="ina-badge ina-badge--secondary ina-badge--sm mb-2">Bidang III</span>
               <div class="font-bold text-sm text-gray-900">Bidang Statistik Sektoral</div>
               <p class="text-gray-500 mt-1 text-[11px]">Penyelenggaraan Walidata daerah, portal Satu Data, dan metadata
                 statistik.</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-200 transition">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-teal-200 transition">
               <span class="ina-badge ina-badge--secondary ina-badge--sm mb-2">Bidang IV</span>
               <div class="font-bold text-sm text-gray-900">Bidang Persandian & CSIRT</div>
               <p class="text-gray-500 mt-1 text-[11px]">Pengamanan informasi, tata kelola TTE BSrE, dan tanggap darurat
@@ -1592,7 +1609,7 @@
 
       <!-- Section Title Header -->
       <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002b66] tracking-tight">Program Unggulan</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Program Unggulan</h2>
         <p class="text-xs sm:text-sm text-gray-500 mt-2 leading-relaxed">
           Menuju daerah digital melalui berbagai program strategis Dinas Komunikasi dan Informatika
         </p>
@@ -1601,39 +1618,31 @@
       <!-- Program Cards Grid (3 Columns) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- Card 1: Ekosistem Data (Featured Blue Card with Tooltip Details) -->
+        <!-- Card 1: Ekosistem Data -->
         <div
-          class="relative bg-[#1d7be6] text-white rounded-2xl p-6 sm:p-7 shadow-lg overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 opacity-30 pointer-events-none">
-            <svg width="90" height="90" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="20" cy="80" r="3" />
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="30" cy="60" r="3.5" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="40" cy="40" r="4" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
-              <circle cx="50" cy="20" r="4.5" />
-              <circle cx="70" cy="20" r="5.5" />
-              <circle cx="90" cy="20" r="6.5" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="20" cy="80" r="3" /><circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="30" cy="60" r="3.5" /><circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="40" cy="40" r="4" /><circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
+              <circle cx="50" cy="20" r="4.5" /><circle cx="70" cy="20" r="5.5" /><circle cx="90" cy="20" r="6.5" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white mb-5 shadow-xs border border-white/25">
+              class="w-12 h-12 rounded-xl bg-teal-50 text-[#0b4e43] flex items-center justify-center mb-5 border border-teal-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-database-share text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-3">Ekosistem Data</h3>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Ekosistem Data
+            </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-blue-50/90 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Di daerah kami, kami peduli akan data. Ekosistem Data adalah portal terintegrasi untuk pengelolaan,
               keterbukaan, dan kemudahan akses data bagi warga dan pemerintah daerah.
             </p>
@@ -1642,39 +1651,37 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Ekosistem Data')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white hover:underline focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
         </div>
 
         <!-- Card 2: Portal Resmi Pemerintahan -->
         <div
-          class="relative bg-white rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 text-gray-300/40 pointer-events-none">
-            <svg width="70" height="70" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 border border-amber-100 shadow-xs">
+              class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 border border-amber-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-world text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3">Portal Resmi Terpadu</h3>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Portal Resmi Terpadu
+            </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Website resmi pemerintah daerah kini bertransformasi menjadi portal informasi dan layanan publik
               terintegrasi yang memudahkan akses masyarakat terhadap berbagai kebutuhan kedinasan.
             </p>
@@ -1683,39 +1690,37 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Portal Resmi Terpadu')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1d7be6] hover:text-[#0050ae] focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
         </div>
 
         <!-- Card 3: Layanan Publik Digital (Sapawarga) -->
         <div
-          class="relative bg-white rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 text-gray-300/40 pointer-events-none">
-            <svg width="70" height="70" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-blue-50 text-[#1d7be6] flex items-center justify-center mb-5 border border-blue-100 shadow-xs">
+              class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5 border border-sky-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-device-mobile text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3">Aplikasi Warga Digital</h3>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Aplikasi Warga Digital
+            </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Aplikasi mobile terpadu sebagai pusat pelayanan publik digital warga, sarana penyampaian aspirasi
               masyarakat, hingga informasi program bantuan sosial pemerintah daerah.
             </p>
@@ -1724,39 +1729,37 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Aplikasi Warga Digital')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1d7be6] hover:text-[#0050ae] focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
         </div>
 
         <!-- Card 4: Desa Digital -->
         <div
-          class="relative bg-white rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 text-gray-300/40 pointer-events-none">
-            <svg width="70" height="70" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 border border-emerald-100 shadow-xs">
+              class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 border border-emerald-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-building-community text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3">Desa Digital</h3>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Desa Digital
+            </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Program Desa Digital hadir sebagai upaya mempersempit kesenjangan digital di pedesaan melalui penyediaan
               akses jaringan internet, literasi digital masyarakat, dan digitalisasi administrasi desa.
             </p>
@@ -1765,39 +1768,37 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Desa Digital')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1d7be6] hover:text-[#0050ae] focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
         </div>
 
-        <!-- Card 5: Satu Data Kependudukan & Sosial (Sadarka) -->
+        <!-- Card 5: Satu Data Kependudukan & Sosial -->
         <div
-          class="relative bg-white rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 text-gray-300/40 pointer-events-none">
-            <svg width="70" height="70" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 border border-teal-100 shadow-xs">
+              class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 border border-teal-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-users-group text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3">Satu Data Kependudukan</h3>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Satu Data Kependudukan
+            </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Pengintegrasian pendataan kependudukan terpadu berbasis NIK guna memastikan penyaluran jaminan sosial,
               bantuan kesehatan, dan penanggulangan kemiskinan lebih akurat dan tepat sasaran.
             </p>
@@ -1806,40 +1807,37 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Satu Data Kependudukan')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1d7be6] hover:text-[#0050ae] focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
         </div>
 
         <!-- Card 6: Command Center Daerah -->
         <div
-          class="relative bg-white rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-200">
+          class="group relative bg-white text-gray-900 rounded-2xl p-6 sm:p-7 border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:bg-[#0b4e43] hover:border-[#0b4e43] hover:shadow-xl">
           <!-- Decorative Dotted Pattern -->
-          <div class="absolute bottom-2 right-2 text-gray-300/40 pointer-events-none">
-            <svg width="70" height="70" fill="currentColor" viewBox="0 0 100 100">
-              <circle cx="40" cy="80" r="4" />
-              <circle cx="60" cy="80" r="5" />
-              <circle cx="80" cy="80" r="6" />
-              <circle cx="50" cy="60" r="4.5" />
-              <circle cx="70" cy="60" r="5.5" />
-              <circle cx="90" cy="60" r="6.5" />
-              <circle cx="60" cy="40" r="5" />
-              <circle cx="80" cy="40" r="6" />
+          <div class="absolute bottom-2 right-2 text-gray-300/40 group-hover:text-white/20 transition-colors pointer-events-none">
+            <svg width="85" height="85" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="40" cy="80" r="4" /><circle cx="60" cy="80" r="5" /><circle cx="80" cy="80" r="6" />
+              <circle cx="50" cy="60" r="4.5" /><circle cx="70" cy="60" r="5.5" /><circle cx="90" cy="60" r="6.5" />
+              <circle cx="60" cy="40" r="5" /><circle cx="80" cy="40" r="6" />
             </svg>
           </div>
 
           <div class="relative z-10">
             <!-- Icon -->
             <div
-              class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5 border border-indigo-100 shadow-xs">
+              class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5 border border-indigo-100 shadow-xs group-hover:bg-white/20 group-hover:border-white/30 group-hover:text-white transition-all">
               <i class="ti ti-screen-share text-2xl"></i>
             </div>
             <!-- Title -->
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mb-3">Pusat Komando (Command Center)
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-white transition-colors mb-3">
+              Pusat Komando (Command Center)
             </h3>
             <!-- Description -->
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 group-hover:text-white/90 transition-colors leading-relaxed mb-6">
               Pusat visualisasi dan integrasi data lintas sektor daerah secara *real-time* dengan dashboard analitik
               guna mendukung pimpinan dalam perumusan kebijakan yang cepat dan terukur.
             </p>
@@ -1848,13 +1846,12 @@
           <!-- Action Link -->
           <div class="relative z-10 pt-2">
             <button onclick="openInfoModal('Pusat Komando (Command Center)')"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1d7be6] hover:text-[#0050ae] focus:outline-none group/link">
-              Selengkapnya <i class="ti ti-arrow-right transition-transform group-hover/link:translate-x-1"></i>
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b4e43] group-hover:text-white focus:outline-none transition-colors">
+              <span>Selengkapnya</span>
+              <i class="ti ti-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>
-        </div>
-
-      </div>
+        </div>      </div>
 
     </div>
   </section>
@@ -1864,7 +1861,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Capaian & Akuntabilitas</div>
+        <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Capaian & Akuntabilitas</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Indikator Kinerja & Kualitas Pelayanan</h2>
         <p class="text-sm text-gray-500 mt-2">Data pengukuran kinerja berdasarkan survei kepuasan masyarakat dan audit
           Kementerian PANRB serta BSSN.</p>
@@ -1874,8 +1871,8 @@
 
         <!-- Metric 1: IKM -->
         <div
-          class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center relative overflow-hidden group hover:border-red-300 transition">
-          <div class="text-3xl sm:text-4xl font-extrabold text-[#b42b2d] mb-1">91.82</div>
+          class="bg-gray-50 rounded-2xl p-6 border border-gray-200 text-center relative overflow-hidden group hover:border-teal-300 transition">
+          <div class="text-3xl sm:text-4xl font-extrabold text-[#0b4e43] mb-1">91.82</div>
           <div class="text-sm font-bold text-gray-900">Indeks Kepuasan Masyarakat (IKM)</div>
           <div
             class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
@@ -1930,7 +1927,7 @@
 
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Transparansi Informasi</div>
+          <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Transparansi Informasi</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Repositori Dokumen & Regulasi OPD</h2>
           <p class="text-sm text-gray-500 mt-1">Unduh dokumen perencanaan, akuntabilitas kinerja, anggaran, serta
             peraturan daerah secara resmi.</p>
@@ -1940,7 +1937,7 @@
         <div class="flex items-center gap-2">
           <div class="relative w-64">
             <input type="text" id="doc-search-input" onkeyup="filterDocuments()" placeholder="Cari nama dokumen..."
-              class="w-full text-xs pl-8 pr-3 py-2 bg-white rounded-lg border border-gray-300 focus:outline-hidden focus:border-[#b42b2d] focus:ring-1 focus:ring-[#b42b2d]" />
+              class="w-full text-xs pl-8 pr-3 py-2 bg-white rounded-lg border border-gray-300 focus:outline-hidden focus:border-[#0b4e43] focus:ring-1 focus:ring-[#0b4e43]" />
             <i class="ti ti-search absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
           </div>
         </div>
@@ -1964,7 +1961,7 @@
               <tr class="hover:bg-gray-50/80 transition">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center shrink-0">
                       <i class="ti ti-file-type-pdf text-xl"></i>
                     </div>
                     <div>
@@ -1990,7 +1987,7 @@
               <tr class="hover:bg-gray-50/80 transition">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center shrink-0">
                       <i class="ti ti-file-type-pdf text-xl"></i>
                     </div>
                     <div>
@@ -2017,7 +2014,7 @@
               <tr class="hover:bg-gray-50/80 transition">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center shrink-0">
                       <i class="ti ti-file-type-pdf text-xl"></i>
                     </div>
                     <div>
@@ -2043,7 +2040,7 @@
               <tr class="hover:bg-gray-50/80 transition">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center shrink-0">
                       <i class="ti ti-file-type-pdf text-xl"></i>
                     </div>
                     <div>
@@ -2070,7 +2067,7 @@
               <tr class="hover:bg-gray-50/80 transition">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center shrink-0">
                       <i class="ti ti-file-type-pdf text-xl"></i>
                     </div>
                     <div>
@@ -2109,7 +2106,7 @@
 
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Dokumentasi Visual</div>
+          <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Dokumentasi Visual</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Galeri Foto & Video Kegiatan OPD</h2>
           <p class="text-sm text-gray-500 mt-1">Potret pelaksanaan program, sosialisasi, dan pelayanan langsung kepada
             masyarakat.</p>
@@ -2179,7 +2176,7 @@
         <!-- Informasi Kantor (7 Kolom) -->
         <div class="lg:col-span-7 space-y-6">
           <div>
-            <div class="text-xs font-bold text-[#b42b2d] uppercase tracking-wider mb-1">Hubungi Kami</div>
+            <div class="text-xs font-bold text-[#0b4e43] uppercase tracking-wider mb-1">Hubungi Kami</div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Pusat Informasi & Layanan Terpadu</h2>
             <p class="text-sm text-gray-500 mt-1">Kunjungi kantor dinas kami atau hubungi nomor layanan bantuan resmi
               berikut.</p>
@@ -2189,7 +2186,7 @@
 
             <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-start gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-red-50 text-[#b42b2d] flex items-center justify-center text-xl shrink-0">
+                class="w-10 h-10 rounded-lg bg-teal-50/60 text-[#0b4e43] flex items-center justify-center text-xl shrink-0">
                 <i class="ti ti-map-pin"></i>
               </div>
               <div>
@@ -2202,7 +2199,7 @@
 
             <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-start gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-red-50 text-[#b42b2d] flex items-center justify-center text-xl shrink-0">
+                class="w-10 h-10 rounded-lg bg-teal-50/60 text-[#0b4e43] flex items-center justify-center text-xl shrink-0">
                 <i class="ti ti-clock"></i>
               </div>
               <div>
@@ -2214,7 +2211,7 @@
 
             <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-start gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-red-50 text-[#b42b2d] flex items-center justify-center text-xl shrink-0">
+                class="w-10 h-10 rounded-lg bg-teal-50/60 text-[#0b4e43] flex items-center justify-center text-xl shrink-0">
                 <i class="ti ti-phone-call"></i>
               </div>
               <div>
@@ -2226,7 +2223,7 @@
 
             <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-start gap-3">
               <div
-                class="w-10 h-10 rounded-lg bg-red-50 text-[#b42b2d] flex items-center justify-center text-xl shrink-0">
+                class="w-10 h-10 rounded-lg bg-teal-50/60 text-[#0b4e43] flex items-center justify-center text-xl shrink-0">
                 <i class="ti ti-mail"></i>
               </div>
               <div>
@@ -2258,26 +2255,26 @@
             <div>
               <label class="block font-medium text-gray-700 mb-1">Nama Lengkap *</label>
               <input type="text" required placeholder="Contoh: Budi Prasetyo"
-                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block font-medium text-gray-700 mb-1">No. WhatsApp/HP *</label>
                 <input type="tel" required placeholder="08xxxxxxxxxx"
-                  class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+                  class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
               </div>
               <div>
                 <label class="block font-medium text-gray-700 mb-1">Email *</label>
                 <input type="email" required placeholder="nama@email.com"
-                  class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+                  class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
               </div>
             </div>
 
             <div>
               <label class="block font-medium text-gray-700 mb-1">Kategori Layanan *</label>
               <select
-                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]">
+                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]">
                 <option>Informasi Publik & PPID</option>
                 <option>Fasilitasi Sertifikat TTE / BSrE</option>
                 <option>Permohonan Subdomain / Hosting OPD</option>
@@ -2289,7 +2286,7 @@
             <div>
               <label class="block font-medium text-gray-700 mb-1">Pesan / Uraian *</label>
               <textarea required rows="3" placeholder="Tuliskan pesan atau kebutuhan Anda..."
-                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]"></textarea>
+                class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]"></textarea>
             </div>
 
             <button type="submit" class="ina-button ina-button--primary ina-button--md w-full shadow-md">
@@ -2305,10 +2302,10 @@
 
 
   <!-- 12b. WIDGET SURVEI KEPUASAN MASYARAKAT (IKM) MANDIRI -->
-  <section class="py-8 bg-red-50/60 border-t border-red-100" id="survei-ikm">
+  <section class="py-8 bg-teal-50/40 border-t border-teal-100" id="survei-ikm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
-        class="bg-white rounded-2xl p-6 sm:p-7 border border-red-200/80 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
+        class="bg-white rounded-2xl p-6 sm:p-7 border border-teal-200/80 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
         <div class="max-w-xl text-center lg:text-left">
           <span class="ina-badge ina-badge--primary ina-badge--sm mb-2">Survei Kepuasan Masyarakat</span>
           <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug">
@@ -2333,7 +2330,7 @@
             <span>😐 Cukup</span>
           </button>
           <button onclick="submitIKM('Kurang Puas')"
-            class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+            class="px-3.5 py-2 rounded-xl border border-teal-200 bg-teal-50/60 hover:bg-teal-100/70 text-red-800 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
             <span>🙁 Kurang Puas</span>
           </button>
         </div>
@@ -2352,7 +2349,7 @@
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-start sm:items-center gap-3">
             <div
-              class="w-10 h-10 bg-[#b42b2d] rounded-xl flex items-center justify-center text-white font-bold shrink-0 shadow-md mt-0.5 sm:mt-0">
+              class="w-10 h-10 bg-[#0b4e43] rounded-xl flex items-center justify-center text-white font-bold shrink-0 shadow-md mt-0.5 sm:mt-0">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2l7 4v6c0 5.25 -3.5 9.74 -7 10c-3.5 -0.26 -7 -4.75 -7 -10v-6l7 -4z" />
@@ -2373,22 +2370,22 @@
 
           <div class="flex items-center gap-2 pt-2">
             <a href="#"
-              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition"
+              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-[#0b4e43] text-gray-300 hover:text-white flex items-center justify-center transition"
               title="Facebook Resmi">
               <i class="ti ti-brand-facebook text-base"></i>
             </a>
             <a href="#"
-              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition"
+              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-[#0b4e43] text-gray-300 hover:text-white flex items-center justify-center transition"
               title="Instagram Resmi">
               <i class="ti ti-brand-instagram text-base"></i>
             </a>
             <a href="#"
-              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition"
+              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-[#0b4e43] text-gray-300 hover:text-white flex items-center justify-center transition"
               title="YouTube Resmi">
               <i class="ti ti-brand-youtube text-base"></i>
             </a>
             <a href="#"
-              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition"
+              class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-[#0b4e43] text-gray-300 hover:text-white flex items-center justify-center transition"
               title="X (Twitter) Resmi">
               <i class="ti ti-brand-x text-base"></i>
             </a>
@@ -2475,7 +2472,7 @@
 
   <!-- 14. TOMBOL KEMBALI KE ATAS (BACK TO TOP) -->
   <button id="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#b42b2d] hover:bg-[#962224] text-white shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#0b4e43] hover:bg-[#073830] text-white shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
     title="Kembali ke atas" aria-label="Kembali ke atas">
     <i class="ti ti-arrow-up text-xl"></i>
   </button>
@@ -2503,8 +2500,8 @@
         <div class="text-xs text-gray-400 font-semibold uppercase px-2 mb-2">Pintasan Layanan & Dokumen Populer:</div>
 
         <a href="#lapor" onclick="closeSearchModal(); openLaporModal()"
-          class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-red-50 text-gray-800 transition">
-          <div class="w-8 h-8 rounded-lg bg-red-100 text-[#b42b2d] flex items-center justify-center"><i
+          class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-teal-50/70 text-gray-800 transition">
+          <div class="w-8 h-8 rounded-lg bg-red-100 text-[#0b4e43] flex items-center justify-center"><i
               class="ti ti-message-report"></i></div>
           <div>
             <div class="font-semibold text-xs sm:text-sm">SP4N-LAPOR! - Saluran Pengaduan Masyarakat</div>
@@ -2551,12 +2548,12 @@
   <div id="lapor-modal"
     class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
-      <div class="p-5 bg-[#b42b2d] text-white flex items-center justify-between">
+      <div class="p-5 bg-[#0b4e43] text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="ti ti-message-report text-2xl"></i>
           <div>
             <h3 class="font-bold text-base leading-tight">Layanan Aspirasi & Pengaduan SP4N</h3>
-            <p class="text-xs text-red-100">Sampaikan laporan Anda langsung ke Perangkat Daerah</p>
+            <p class="text-xs text-teal-100">Sampaikan laporan Anda langsung ke Perangkat Daerah</p>
           </div>
         </div>
         <button onclick="closeLaporModal()" class="text-white/80 hover:text-white p-1">
@@ -2569,7 +2566,7 @@
           <label class="block font-semibold text-gray-700 mb-1">Klasifikasi Laporan *</label>
           <div class="grid grid-cols-3 gap-2">
             <label
-              class="flex items-center justify-center p-2 rounded-lg border border-red-200 bg-red-50 text-red-900 font-bold cursor-pointer">
+              class="flex items-center justify-center p-2 rounded-lg border border-teal-200 bg-teal-50/60 text-red-900 font-bold cursor-pointer">
               <input type="radio" name="tipe_laporan" value="pengaduan" checked class="mr-1.5" /> Pengaduan
             </label>
             <label
@@ -2586,26 +2583,26 @@
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Judul Laporan *</label>
           <input type="text" required placeholder="Tuliskan intisari laporan Anda..."
-            class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+            class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
         </div>
 
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Uraian Isi Laporan *</label>
           <textarea required rows="4"
             placeholder="Ceritakan kronologis kejadian, lokasi, dan instansi terkait dengan jelas..."
-            class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]"></textarea>
+            class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]"></textarea>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-gray-700 mb-1">Nama Pelapor (Anonim opsional)</label>
             <input type="text" placeholder="Nama Anda"
-              class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+              class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
           </div>
           <div>
             <label class="block font-semibold text-gray-700 mb-1">Nomor WhatsApp *</label>
             <input type="tel" required placeholder="08xxxxxxxxxx"
-              class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#b42b2d]" />
+              class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#0b4e43]" />
           </div>
         </div>
 
@@ -2667,7 +2664,7 @@
 
       dots.forEach((dot, i) => {
         if (i === currentSlide) {
-          dot.className = 'carousel-dot w-8 h-2 rounded-full bg-red-600 transition-all duration-300';
+          dot.className = 'carousel-dot w-8 h-2 rounded-full bg-[#0b4e43] transition-all duration-300';
         } else {
           dot.className = 'carousel-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all duration-300';
         }
@@ -2857,7 +2854,7 @@
 
       featuredDots.forEach((dot, i) => {
         if (i === currentFeaturedSlide) {
-          dot.className = 'featured-dot w-5 h-1.5 rounded-full bg-[#b42b2d] transition-all';
+          dot.className = 'featured-dot w-5 h-1.5 rounded-full bg-[#0b4e43] transition-all';
         } else {
           dot.className = 'featured-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all';
         }
@@ -3016,7 +3013,7 @@
       const modal = document.getElementById('info-modal');
       document.getElementById('info-modal-title').textContent = title;
 
-      let badgeHtml = '<span class="inline-block px-3 py-1 rounded bg-[#b42b2d] text-white text-xs font-bold uppercase mb-2">Kabar Resmi Perangkat Daerah</span>';
+      let badgeHtml = '<span class="inline-block px-3 py-1 rounded bg-[#0b4e43] text-white text-xs font-bold uppercase mb-2">Kabar Resmi Perangkat Daerah</span>';
       let content = '<p>Kegiatan ini merupakan langkah strategis Perangkat Daerah dalam rangka mempercepat pencapaian target kinerja daerah tahun 2026.</p>';
 
       if (title.includes('TTE')) {
@@ -3073,7 +3070,7 @@
         const btn = document.getElementById('btn-tab-' + t);
         const pane = document.getElementById('tab-content-' + t);
         if (t === tabName) {
-          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#b42b2d] text-white shadow-sm';
+          if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#0b4e43] text-white shadow-sm';
           if (pane) pane.classList.remove('hidden');
         } else {
           if (btn) btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-gray-700 hover:bg-gray-100 border border-gray-200';
